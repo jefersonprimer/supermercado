@@ -81,7 +81,7 @@ export default function ProductCarousel({
                 : "border-gray-200 bg-white/95 text-gray-600 hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900"
             }`}
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft size={20} />
           </button>
           <button
             type="button"
@@ -93,7 +93,7 @@ export default function ProductCarousel({
                 : "border-gray-200 bg-white/95 text-gray-600 hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900"
             }`}
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight size={20} />
           </button>
         </div>
       </div>

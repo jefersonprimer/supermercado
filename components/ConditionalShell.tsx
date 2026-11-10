@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import Header from "@/components/Header";
+import AuthHeader from "@/components/AuthHeader";
+import AuthFooter from "@/components/AuthFooter";
 
 import Footer from "@/components/Footer";
 import CartToast from "@/components/CartToast";
@@ -16,10 +18,24 @@ function ConditionalShellContent({ children }: { children: React.ReactNode }) {
   const isBlackWeek = BLACK_WEEK_ROUTES.some(
     (route) => pathname === route || pathname.startsWith(route + "/"),
   );
+  const isAuthPage = ["/login", "/signup", "/cadastro", "/recuperar-senha"].some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
 
   if (isBlackWeek) {
     // A rota /black-week tem seu próprio layout com header/subheader temáticos
     return <>{children}<CookieConsent /></>;
+  }
+
+  if (isAuthPage) {
+    return (
+      <>
+        <AuthHeader />
+        {children}
+        <AuthFooter />
+        <CookieConsent />
+      </>
+    );
   }
 
   return (

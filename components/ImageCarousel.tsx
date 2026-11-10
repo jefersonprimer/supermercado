@@ -148,7 +148,7 @@ export default function ImageCarousel({
             aria-label="Imagem anterior"
             className="hidden sm:flex absolute left-3 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow-md backdrop-blur transition hover:bg-white hover:text-blue-600 sm:h-10 sm:w-10"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft size={24} />
           </button>
 
           <button
@@ -157,7 +157,7 @@ export default function ImageCarousel({
             aria-label="Próxima imagem"
             className="hidden sm:flex absolute right-3 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-gray-700 shadow-md backdrop-blur transition hover:bg-white hover:text-blue-600 sm:h-10 sm:w-10"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight size={24} />
           </button>
 
           <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/20 px-2 py-1.5 backdrop-blur-sm">

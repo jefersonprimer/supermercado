@@ -71,7 +71,7 @@ export default function CategoryCarousel({
               <Link
                 key={category.name}
                 href={category.href}
-                className="group flex w-[112px] shrink-0 snap-start flex-col items-center gap-2 sm:w-[140px] lg:w-[90px]"
+                className="group flex shrink-0 snap-start flex-col items-center gap-2 w-22.5"
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white">
                   <Image
