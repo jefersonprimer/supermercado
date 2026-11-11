@@ -6,8 +6,11 @@ const BANNER_IMAGE =
 
 export default function HomeBanner() {
   return (
-    <section aria-label="Destaque do Supermercado Bertoletti" className="my-4 w-full bg-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      aria-label="Destaque do Supermercado Bertoletti"
+      className="my-4 w-full bg-white"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 hidden md:flex">
         <Link
           href="/marca/garoto"
           aria-label="Ver produtos da marca Garoto"

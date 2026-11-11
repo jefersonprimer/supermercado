@@ -28,6 +28,9 @@ function parseDecimal(value: string) {
   return Number.parseFloat(value.replace(",", "."));
 }
 
+const inputClass =
+  "w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/20 md:text-base";
+
 export default function CouponFormModal({
   coupon,
   onClose,
@@ -135,18 +138,13 @@ export default function CouponFormModal({
         aria-modal="true"
         aria-label={isEditing ? "Editar cupom" : "Novo cupom"}
         onMouseDown={(event) => event.stopPropagation()}
-        className="flex h-dvh max-h-dvh w-full max-w-none flex-col overflow-hidden rounded-none bg-white shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
+        className="flex h-dvh max-h-dvh w-full max-w-none flex-col overflow-hidden rounded-none bg-white shadow-2xl [&_input:focus]:border-brand-red [&_input:focus]:ring-2 [&_input:focus]:ring-brand-red/20 [&_select:focus]:border-brand-red [&_select:focus]:ring-2 [&_select:focus]:ring-brand-red/20 sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
       >
         <div className="flex items-center justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-base font-bold text-gray-900">
+            <h2 className="text-xl font-medium tracking-tight text-gray-900">
               {isEditing ? "Editar cupom" : "Novo cupom"}
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
-              {isEditing
-                ? "Atualize as regras do cupom."
-                : "Defina as regras de desconto do cupom."}
-            </p>
           </div>
           <button
             type="button"
@@ -168,7 +166,7 @@ export default function CouponFormModal({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Código *
                 </label>
                 <input
@@ -179,12 +177,12 @@ export default function CouponFormModal({
                     setCode(event.target.value.toUpperCase())
                   }
                   placeholder="Ex: BEMVINDO10"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm uppercase text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={`${inputClass} uppercase`}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Descrição
                 </label>
                 <input
@@ -192,14 +190,14 @@ export default function CouponFormModal({
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   placeholder="Ex: 10% off na primeira compra"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Tipo de desconto *
                 </label>
                 <select
@@ -207,7 +205,7 @@ export default function CouponFormModal({
                   onChange={(event) =>
                     setDiscountType(event.target.value as CouponDiscountType)
                   }
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 >
                   <option value="percentage">Percentual (%)</option>
                   <option value="fixed">Valor fixo (R$)</option>
@@ -215,7 +213,7 @@ export default function CouponFormModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Valor do desconto *
                 </label>
                 <input
@@ -231,14 +229,14 @@ export default function CouponFormModal({
                         ? "10"
                         : "20.00"
                   }
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Compra mínima (R$)
                 </label>
                 <input
@@ -247,12 +245,12 @@ export default function CouponFormModal({
                   value={minPurchase}
                   onChange={(event) => setMinPurchase(event.target.value)}
                   placeholder="0.00"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Desconto máximo (R$)
                 </label>
                 <input
@@ -261,12 +259,12 @@ export default function CouponFormModal({
                   value={maxDiscount}
                   onChange={(event) => setMaxDiscount(event.target.value)}
                   placeholder="Sem limite"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Limite de usos
                 </label>
                 <input
@@ -275,21 +273,21 @@ export default function CouponFormModal({
                   value={usageLimit}
                   onChange={(event) => setUsageLimit(event.target.value)}
                   placeholder="Ilimitado"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Início da validade
                 </label>
                 <input
                   type="datetime-local"
                   value={startsAt}
                   onChange={(event) => setStartsAt(event.target.value)}
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
                 <p className="mt-1 text-[11px] text-gray-400">
                   Em branco significa válido imediatamente.
@@ -297,14 +295,14 @@ export default function CouponFormModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Fim da validade
                 </label>
                 <input
                   type="datetime-local"
                   value={expiresAt}
                   onChange={(event) => setExpiresAt(event.target.value)}
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className={inputClass}
                 />
                 <p className="mt-1 text-[11px] text-gray-400">
                   Em branco significa sem data de expiração.
@@ -317,7 +315,7 @@ export default function CouponFormModal({
                 type="checkbox"
                 checked={freeShipping}
                 onChange={(event) => setFreeShipping(event.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-[#279236]"
+                className="h-4 w-4 rounded border-gray-300 accent-brand-red-dark"
               />
               <span>Oferece frete grátis</span>
             </label>
@@ -327,7 +325,7 @@ export default function CouponFormModal({
                 type="checkbox"
                 checked={active}
                 onChange={(event) => setActive(event.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-[#279236]"
+                className="h-4 w-4 rounded border-gray-300 accent-brand-red-dark"
               />
               <span>Cupom ativo</span>
             </label>
@@ -337,14 +335,14 @@ export default function CouponFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="ui-action rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[#279236] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1f7a2b] disabled:opacity-70"
+              className="ui-action rounded-lg bg-brand-red-dark px-5 py-2 text-white transition hover:bg-brand-red disabled:opacity-70"
             >
               {submitting
                 ? "Salvando..."

@@ -348,7 +348,7 @@ export default function CatalogView({
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[#1f7a2b] hover:underline"
+            className="transition-colors hover:text-brand-red-dark hover:underline"
           >
             Início
           </Link>
@@ -358,7 +358,7 @@ export default function CatalogView({
           ) : (
             <Link
               href="/departamento"
-              className="transition-colors hover:text-[#1f7a2b] hover:underline"
+              className="transition-colors hover:text-brand-red-dark hover:underline"
             >
               Departamento
             </Link>
@@ -370,12 +370,12 @@ export default function CatalogView({
               {categorySlug ? (
                 <Link
                   href={currentDepartmentPath}
-                  className="transition-colors hover:text-[#1f7a2b] hover:underline"
+                  className="transition-colors hover:text-brand-red-dark hover:underline"
                 >
                   {departmentName ?? titleFromSlug(departmentSlug)}
                 </Link>
               ) : (
-                <span className="font-medium hover:text-[#1f7a2b] hover:underline cursor-pointer">
+                <span className="font-medium hover:text-brand-red-dark hover:underline">
                   {departmentName ?? titleFromSlug(departmentSlug)}
                 </span>
               )}
@@ -385,7 +385,7 @@ export default function CatalogView({
           {categorySlug && (
             <>
               <ChevronRight className="h-3.5 w-3.5 text-gray-300" />
-              <span className="font-medium hover:text-[#1f7a2b] hover:underline">
+              <span className="font-medium hover:text-brand-red-dark hover:underline">
                 {categoryName ?? titleFromSlug(categorySlug)}
               </span>
             </>
@@ -394,7 +394,7 @@ export default function CatalogView({
 
         <div className="mt-4 flex items-start justify-between gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
               {pageTitle}
             </h1>
             <p className="mt-1 hidden text-sm text-gray-500 sm:block">
@@ -411,7 +411,7 @@ export default function CatalogView({
           <button
             type="button"
             onClick={() => setFiltersOpen((previous) => !previous)}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-[#279236]/40 hover:text-[#279236] lg:hidden"
+            className="ui-action inline-flex items-center gap-2 self-start rounded-full border border-gray-200 bg-white px-4 py-2 text-gray-700 shadow-sm transition hover:border-brand-red-dark/40 hover:text-brand-red-dark lg:hidden"
           >
             {filtersOpen ? (
               <X className="h-4 w-4" />
@@ -420,7 +420,7 @@ export default function CatalogView({
             )}
             Filtros
             {activeFilters > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#279236] px-1 text-[11px] font-bold text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red-dark px-1 text-xs font-bold text-white">
                 {activeFilters}
               </span>
             )}
@@ -444,7 +444,7 @@ export default function CatalogView({
           >
             <div className="space-y-6 rounded-t-3xl border border-gray-200 bg-white p-4 sm:rounded-2xl">
               <div className="flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
-                <h2 className="flex items-center gap-2 text-sm font-bold text-gray-900">
+                  <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
                   <Filter size={20} />
                   Filtros
                 </h2>
@@ -453,7 +453,7 @@ export default function CatalogView({
                     type="button"
                     onClick={clearFilters}
                     disabled={activeFilters === 0 && !categorySlug}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#279236] transition hover:text-[#1f7a2b] disabled:cursor-not-allowed disabled:text-gray-300"
+                    className="ui-action inline-flex items-center gap-1 text-brand-red-dark transition hover:text-brand-red disabled:cursor-not-allowed disabled:text-gray-300"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Limpar
@@ -494,14 +494,14 @@ export default function CatalogView({
                             setSelectedCategory("");
                             setSelectedSubcategory("");
                           }}
-                          className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${!selectedDepartment ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                          className={`ui-action w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${!selectedDepartment ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                         >
                           Todos os departamentos
                         </button>
                       ) : (
                         <Link
                           href="/departamento"
-                          className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition-colors ${!departmentSlug ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                          className={`ui-action flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors ${!departmentSlug ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                         >
                           <span>Todos os produtos</span>
                         </Link>
@@ -522,14 +522,14 @@ export default function CatalogView({
                                 setSelectedCategory("");
                                 setSelectedSubcategory("");
                               }}
-                              className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${isActive ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                              className={`ui-action w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${isActive ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                             >
                               <span className="truncate">{department}</span>
                             </button>
                           ) : (
                             <Link
                               href={`/departamento/${slugify(department)}`}
-                              className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition-colors ${isActive ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                              className={`ui-action flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors ${isActive ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                             >
                               <span className="truncate">{department}</span>
                             </Link>
@@ -566,14 +566,14 @@ export default function CatalogView({
                               setSelectedCategory("");
                               setSelectedSubcategory("");
                             }}
-                            className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${!selectedCategory ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                            className={`ui-action w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${!selectedCategory ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                           >
                             Todas as categorias
                           </button>
                         ) : (
                           <Link
                             href={currentDepartmentPath}
-                            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition-colors ${!categorySlug ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                            className={`ui-action flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors ${!categorySlug ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                           >
                             <span>Todas as categorias</span>
                           </Link>
@@ -593,14 +593,14 @@ export default function CatalogView({
                                   setSelectedCategory(category);
                                   setSelectedSubcategory("");
                                 }}
-                                className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${isActive ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                                className={`ui-action w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${isActive ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                               >
                                 <span className="truncate">{category}</span>
                               </button>
                             ) : (
                               <Link
                                 href={`${currentDepartmentPath}/${slugify(category)}`}
-                                className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition-colors ${isActive ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                                className={`ui-action flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors ${isActive ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                               >
                                 <span className="truncate">{category}</span>
                               </Link>
@@ -636,14 +636,14 @@ export default function CatalogView({
                             <button
                               type="button"
                               onClick={() => setSelectedSubcategory(selectedSubcategory === subcategory ? "" : subcategory)}
-                              className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm ${selectedSubcategory === subcategory ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                              className={`ui-action w-full rounded-lg px-2.5 py-1.5 text-left ${selectedSubcategory === subcategory ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                             >
                               {subcategory}
                             </button>
                           ) : (
                             <Link
                               href={`${currentDepartmentPath}/${categorySlug}/${slugify(subcategory)}`}
-                              className={`block rounded-lg px-2.5 py-1.5 text-sm ${slugify(subcategory) === subcategorySlug ? "bg-[#279236] font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-[#279236]"}`}
+                              className={`ui-action block rounded-lg px-2.5 py-1.5 ${slugify(subcategory) === subcategorySlug ? "bg-brand-red-dark font-semibold text-white" : "text-gray-600 hover:bg-gray-50 hover:text-brand-red-dark"}`}
                             >
                               {subcategory}
                             </Link>
@@ -679,7 +679,7 @@ export default function CatalogView({
                               type="checkbox"
                               checked={selectedBrands.includes(brand)}
                               onChange={() => toggleBrand(brand)}
-                              className="h-4 w-4 shrink-0 rounded border-gray-300 accent-[#279236]"
+                              className="h-4 w-4 shrink-0 rounded border-gray-300 accent-brand-red-dark"
                             />
                             <span className="truncate">{brand}</span>
                           </label>
@@ -718,7 +718,7 @@ export default function CatalogView({
                           priceBounds ? `R$ ${priceBounds.min}` : "Mín."
                         }
                         aria-label="Preço mínimo"
-                        className="w-full min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                        className="w-full min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red"
                       />
                       <span className="text-xs text-gray-400">até</span>
                       <input
@@ -732,7 +732,7 @@ export default function CatalogView({
                           priceBounds ? `R$ ${priceBounds.max}` : "Máx."
                         }
                         aria-label="Preço máximo"
-                        className="w-full min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                        className="w-full min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red"
                       />
                     </div>
                     {priceBounds && (
@@ -768,7 +768,7 @@ export default function CatalogView({
                         onChange={(event) =>
                           setOnlyOffers(event.target.checked)
                         }
-                        className="h-4 w-4 shrink-0 rounded border-gray-300 accent-[#279236]"
+                        className="h-4 w-4 shrink-0 rounded border-gray-300 accent-brand-red-dark"
                       />
                       <span>Somente ofertas</span>
                     </label>
@@ -779,7 +779,7 @@ export default function CatalogView({
                         onChange={(event) =>
                           setOnlyInStock(event.target.checked)
                         }
-                        className="h-4 w-4 shrink-0 rounded border-gray-300 accent-[#279236]"
+                        className="h-4 w-4 shrink-0 rounded border-gray-300 accent-brand-red-dark"
                       />
                       <span>Somente em estoque</span>
                     </label>
@@ -819,7 +819,7 @@ export default function CatalogView({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#279236] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1f7a2b]"
+                  className="ui-action mt-5 inline-flex items-center gap-2 rounded-full bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Limpar filtros

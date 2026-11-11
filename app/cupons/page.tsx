@@ -53,7 +53,7 @@ function getCouponStatus(coupon: Coupon) {
 }
 
 const statusChipOnHeader: Record<string, string> = {
-  Ativo: "bg-white text-[#1f7a2b] ring-white/40",
+  Ativo: "bg-white text-brand-red-dark ring-white/40",
   "Em breve": "bg-amber-300/90 text-amber-950 ring-amber-100/40",
   Inativo: "bg-white/15 text-white ring-white/25",
   Expirado: "bg-white/15 text-white ring-white/25",
@@ -88,14 +88,14 @@ function CouponsSkeleton() {
           key={index}
           className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:flex-row"
         >
-          <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-[#279236]/15 to-[#279236]/5 p-5 sm:w-64 sm:shrink-0 sm:p-6 lg:w-72">
+          <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-brand-red-dark/15 to-brand-red/5 p-5 sm:w-64 sm:shrink-0 sm:p-6 lg:w-72">
             <div className="flex items-center justify-between gap-3">
-              <div className="h-10 w-10 animate-pulse rounded-xl bg-[#279236]/20" />
-              <div className="h-5 w-14 animate-pulse rounded-full bg-[#279236]/15" />
+              <div className="h-10 w-10 animate-pulse rounded-xl bg-brand-red-dark/20" />
+              <div className="h-5 w-14 animate-pulse rounded-full bg-brand-red/15" />
             </div>
             <div>
-              <div className="h-2.5 w-24 animate-pulse rounded bg-[#279236]/20" />
-              <div className="mt-2 h-7 w-36 animate-pulse rounded bg-[#279236]/25" />
+              <div className="h-2.5 w-24 animate-pulse rounded bg-brand-red-dark/20" />
+              <div className="mt-2 h-7 w-36 animate-pulse rounded bg-brand-red/25" />
             </div>
           </div>
 
@@ -121,7 +121,7 @@ function CouponsSkeleton() {
               </div>
             </div>
 
-            <div className="h-11 w-full animate-pulse rounded-xl bg-[#279236]/15 sm:w-44 sm:shrink-0" />
+            <div className="h-11 w-full animate-pulse rounded-xl bg-brand-red-dark/15 sm:w-44 sm:shrink-0" />
           </div>
         </div>
       ))}
@@ -252,7 +252,7 @@ export default function CouponsPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
               Cupons de desconto
             </h1>
             <p className="mt-1 text-sm text-gray-500">
@@ -264,7 +264,7 @@ export default function CouponsPage() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-1.5 self-start rounded-lg bg-[#279236] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1f7a2b] sm:self-auto"
+              className="ui-action inline-flex items-center gap-1.5 self-start rounded-lg bg-brand-red-dark px-4 py-2 text-white shadow-sm transition hover:bg-brand-red sm:self-auto"
             >
               <Plus className="h-4 w-4" />
               Novo cupom
@@ -287,10 +287,10 @@ export default function CouponsPage() {
         {loading ? (
           <CouponsSkeleton />
         ) : coupons.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-[#279236]/30 bg-white px-4 py-16 text-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#279236]/10">
+          <div className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-brand-red-dark/30 bg-white px-4 py-16 text-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-red-dark/10">
               <TicketPercent
-                className="h-8 w-8 text-[#279236]"
+                className="h-8 w-8 text-brand-red-dark"
                 aria-hidden="true"
               />
             </span>
@@ -311,9 +311,9 @@ export default function CouponsPage() {
               return (
                 <article
                   key={coupon.id}
-                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-[#279236]/30 hover:shadow-xl hover:shadow-[#279236]/10 sm:flex-row"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-brand-red-dark/30 hover:shadow-xl hover:shadow-brand-red-dark/10 sm:flex-row"
                 >
-                  <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-[#2a9c3b] via-[#279236] to-[#1b6b28] p-5 text-white sm:w-64 sm:shrink-0 sm:p-6 lg:w-92">
+                  <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-brand-red-dark via-brand-red to-[#7f1111] p-5 text-white sm:w-64 sm:shrink-0 sm:p-6 lg:w-92">
                     <span
                       className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-white/10"
                       aria-hidden="true"
@@ -401,7 +401,7 @@ export default function CouponsPage() {
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         {coupon.discount_value > 0 ? (
                           <>
-                            <span className="flex items-center gap-1 text-4xl font-black leading-none text-[#279236]">
+                            <span className="flex items-center gap-1 text-4xl font-black leading-none text-brand-red-dark">
                               {coupon.discount_type === "percentage" ? (
                                 <>
                                   {coupon.discount_value}
@@ -414,7 +414,7 @@ export default function CouponsPage() {
                                 currencyFormatter.format(coupon.discount_value)
                               )}
                             </span>
-                            <span className="text-sm font-bold uppercase tracking-wide text-[#279236]/70">
+                            <span className="text-sm font-bold uppercase tracking-wide text-brand-red-dark/70">
                               off
                             </span>
                           </>
@@ -434,8 +434,8 @@ export default function CouponsPage() {
 
                       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-100 pt-4 text-xs text-gray-500">
                         <li className="flex items-start gap-2">
-                          <ShoppingBag
-                            className="mt-px h-3.5 w-3.5 shrink-0 text-[#279236]/70"
+                            <ShoppingBag
+                            className="mt-px h-3.5 w-3.5 shrink-0 text-brand-red-dark/70"
                             aria-hidden="true"
                           />
                           <span>
@@ -450,7 +450,7 @@ export default function CouponsPage() {
                           coupon.max_discount > 0 && (
                             <li className="flex items-start gap-2">
                               <BadgePercent
-                                className="mt-px h-3.5 w-3.5 shrink-0 text-[#279236]/70"
+                                className="mt-px h-3.5 w-3.5 shrink-0 text-brand-red-dark/70"
                                 aria-hidden="true"
                               />
                               <span>
@@ -462,7 +462,7 @@ export default function CouponsPage() {
                         {coupon.expires_at && (
                           <li className="flex items-start gap-2">
                             <CalendarClock
-                              className="mt-px h-3.5 w-3.5 shrink-0 text-[#279236]/70"
+                              className="mt-px h-3.5 w-3.5 shrink-0 text-brand-red-dark/70"
                               aria-hidden="true"
                             />
                             <span>
@@ -474,7 +474,7 @@ export default function CouponsPage() {
                         {coupon.usage_limit !== null && (
                           <li className="flex items-start gap-2">
                             <Users
-                              className="mt-px h-3.5 w-3.5 shrink-0 text-[#279236]/70"
+                              className="mt-px h-3.5 w-3.5 shrink-0 text-brand-red-dark/70"
                               aria-hidden="true"
                             />
                             <span>
@@ -488,10 +488,10 @@ export default function CouponsPage() {
                     <button
                       type="button"
                       onClick={() => handleCopy(coupon.code)}
-                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-5 py-3 text-xs font-bold uppercase tracking-wide transition-all sm:w-44 sm:shrink-0 ${
+                      className={`ui-action inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-5 py-3 uppercase tracking-wide transition-all sm:w-44 sm:shrink-0 ${
                         copiedCode === coupon.code
                           ? "bg-emerald-100 text-emerald-800"
-                          : "bg-[#279236] text-white shadow-sm shadow-[#279236]/20 hover:bg-[#1f7a2b] hover:shadow-md hover:shadow-[#279236]/30"
+                          : "bg-brand-red-dark text-white shadow-sm shadow-brand-red-dark/20 hover:bg-brand-red hover:shadow-md hover:shadow-brand-red-dark/30"
                       }`}
                     >
                       {copiedCode === coupon.code ? (

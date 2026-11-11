@@ -2,13 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ChevronDown,
-  PackageCheck,
-  Clock3,
-  MapPin,
-} from "lucide-react";
+import { ChevronDown, PackageCheck, Clock3, MapPin } from "lucide-react";
 
 type Order = {
   id: string;
@@ -113,15 +107,11 @@ export default function OrdersPage() {
   return (
     <main className="flex-1 bg-gray-50">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600"
-        >
-          <ArrowLeft className="h-4 w-4" /> Voltar à loja
-        </Link>
         <div className="mt-5">
-          <h1 className="text-2xl font-bold text-gray-900">Meus pedidos</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+            Meus pedidos
+          </h1>
+          <p className="mt-1 text-sm text-gray-500 md:text-base">
             Acompanhe a aprovação e o horário agendado para cada entrega.
           </p>
         </div>
@@ -146,7 +136,7 @@ export default function OrdersPage() {
             </h2>
             <Link
               href="/"
-              className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+              className="ui-action mt-4 inline-block rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red"
             >
               Explorar produtos
             </Link>
@@ -180,7 +170,8 @@ export default function OrdersPage() {
                         className={`rounded-full px-3 py-1 text-xs font-bold ${order.status === "approved" || order.payment_status === "approved" ? "bg-emerald-50 text-emerald-700" : order.status === "cancelled" || order.payment_status === "rejected" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-800"}`}
                       >
                         {order.status === "pending_payment"
-                          ? paymentLabels[order.payment_status] || labels[order.status]
+                          ? paymentLabels[order.payment_status] ||
+                            labels[order.status]
                           : labels[order.status] || order.status}
                       </span>
                       <ChevronDown
@@ -215,20 +206,29 @@ export default function OrdersPage() {
                             <span>{money.format(Number(order.total))}</span>
                           </p>
                           <p className="mt-2 text-xs text-gray-500">
-                            {paymentLabels[order.payment_status] || (order.payment_status === "not_required" ? "Pagamento não registrado para este pedido antigo" : "Pagamento: " + order.payment_status)}
+                            {paymentLabels[order.payment_status] ||
+                              (order.payment_status === "not_required"
+                                ? "Pagamento não registrado para este pedido antigo"
+                                : "Pagamento: " + order.payment_status)}
                           </p>
-                          {order.status === "pending_payment" && order.payment_url && ["pending", "in_process", "rejected"].includes(order.payment_status) && (
-                            <a
-                              href={order.payment_url}
-                              className="mt-4 inline-flex rounded-lg bg-[#279236] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1f7a2b]"
-                            >
-                              {order.payment_status === "rejected" ? "Tentar pagar novamente" : "Continuar pagamento"}
-                            </a>
-                          )}
+                          {order.status === "pending_payment" &&
+                            order.payment_url &&
+                            ["pending", "in_process", "rejected"].includes(
+                              order.payment_status,
+                            ) && (
+                              <a
+                                href={order.payment_url}
+                                className="ui-action mt-4 inline-flex rounded-lg bg-brand-red-dark px-4 py-2.5 text-white transition hover:bg-brand-red"
+                              >
+                                {order.payment_status === "rejected"
+                                  ? "Tentar pagar novamente"
+                                  : "Continuar pagamento"}
+                              </a>
+                            )}
                         </div>
                         <div>
                           <p className="flex items-center gap-2 text-sm font-bold text-gray-900">
-                            <Clock3 className="h-4 w-4 text-blue-600" />
+                            <Clock3 className="h-4 w-4 text-brand-red-dark" />
                             Entrega solicitada
                           </p>
                           <p className="mt-1 text-sm text-gray-600">
@@ -238,7 +238,7 @@ export default function OrdersPage() {
                             )}
                           </p>
                           <p className="mt-4 flex items-center gap-2 text-sm font-bold text-gray-900">
-                            <MapPin className="h-4 w-4 text-blue-600" />
+                            <MapPin className="h-4 w-4 text-brand-red-dark" />
                             Endereço
                           </p>
                           <p className="mt-1 text-sm text-gray-600">
@@ -265,7 +265,7 @@ export default function OrdersPage() {
                               className="flex gap-3"
                             >
                               <span
-                                className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${index === order.history.length - 1 ? "bg-blue-600" : "bg-gray-300"}`}
+                                className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${index === order.history.length - 1 ? "bg-brand-red-dark" : "bg-gray-300"}`}
                               />
                               <div>
                                 <p className="text-sm font-semibold text-gray-800">
@@ -284,7 +284,7 @@ export default function OrdersPage() {
                             type="button"
                             disabled={confirming === order.id}
                             onClick={() => void confirmReceived(order.id)}
-                            className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                            className="ui-action mt-4 rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red disabled:opacity-60"
                           >
                             {confirming === order.id
                               ? "Confirmando..."

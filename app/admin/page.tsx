@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   ClipboardList,
   Plus,
-  RefreshCw,
   Tag,
   Ticket,
   MessageSquareText,
@@ -226,7 +225,7 @@ export default function AdminProductsPage() {
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-gray-200 pb-4 ">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
               Gestão de Produtos
             </h1>
             <p className="mt-0.5 text-sm text-gray-500">
@@ -237,21 +236,21 @@ export default function AdminProductsPage() {
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap justify-start">
             <Link
               href="/admin/pedidos"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#279236]/20 bg-[#279236]/5 px-3 py-2 text-xs font-semibold text-[#1f7a2b] transition hover:bg-[#279236]/10 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center gap-1.5 rounded-lg border border-brand-red-dark/20 bg-brand-red-dark/5 px-3 py-2 text-brand-red-dark transition hover:bg-brand-red-dark/10"
             >
               <ClipboardList className="h-4 w-4 shrink-0" />
               Pedidos recebidos
             </Link>
             <Link
               href="/admin/candidaturas"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               <UsersRound className="h-4 w-4 shrink-0" />
               Candidaturas
             </Link>
             <Link
               href="/admin/sac"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               <MessageSquareText className="h-4 w-4 shrink-0" />
               Mensagens SAC
@@ -259,20 +258,20 @@ export default function AdminProductsPage() {
             <button
               type="button"
               onClick={() => setScheduleModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               Funcionamento e agendamento
             </button>
             <Link
               href="/promocoes"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               <Tag className="h-4 w-4 shrink-0" />
               Gerenciar promoções
             </Link>
             <Link
               href="/cupons"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
+              className="ui-action inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               <Ticket className="h-4 w-4 shrink-0" />
               Gerenciar cupons
@@ -281,7 +280,7 @@ export default function AdminProductsPage() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#279236] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#1f7a2b] sm:col-auto sm:text-sm"
+              className="ui-action col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-red-dark px-3 py-2 text-white transition hover:bg-brand-red sm:col-auto"
             >
               <Plus className="h-4 w-4 shrink-0" />
               Novo produto
@@ -313,7 +312,7 @@ export default function AdminProductsPage() {
                 onChange={(event) =>
                   setProductOrder(event.target.value as typeof productOrder)
                 }
-                className="min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-[#279236] focus:ring-2 focus:ring-[#279236]/20"
+                className="min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/20"
               >
                 <option value="default">Padrão</option>
                 <option value="stock-high">Estoque: maior para menor</option>
@@ -364,7 +363,7 @@ export default function AdminProductsPage() {
                     )}
 
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-sm font-semibold text-gray-900">
+                      <h3 className="truncate text-sm font-semibold text-gray-900 md:text-base">
                         {product.name}
                       </h3>
                       <p className="truncate text-xs text-gray-500">
@@ -376,7 +375,9 @@ export default function AdminProductsPage() {
                           R${" "}
                           {Number(product.price).toFixed(2).replace(".", ",")}
                         </span>
-                        <span className="text-[11px] text-gray-400">
+                        <span
+                          className={`text-sm font-medium ${product.stock > 0 ? "text-gray-600" : "text-brand-red-dark"}`}
+                        >
                           Estoque: {product.stock}
                         </span>
                       </div>
@@ -386,7 +387,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(product)}
-                        className="rounded px-2 py-1 text-xs font-semibold text-[#279236] transition hover:bg-[#279236]/5"
+                        className="ui-action rounded px-2 py-1 text-brand-red-dark transition hover:bg-brand-red-dark/5"
                       >
                         Editar
                       </button>
@@ -432,14 +433,10 @@ export default function AdminProductsPage() {
               <div>
                 <h2
                   id="schedule-modal-title"
-                  className="text-lg font-bold text-gray-900"
+                  className="text-xl font-medium text-gray-900"
                 >
                   Funcionamento e agendamento
                 </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  Os clientes poderão escolher horários apenas nos dias e
-                  período abaixo.
-                </p>
               </div>
               <button
                 type="button"
@@ -476,12 +473,12 @@ export default function AdminProductsPage() {
                   required
                   value={deliveryFee}
                   onChange={(event) => setDeliveryFee(event.target.value)}
-                  className="w-32 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm focus:border-[#279236] focus:outline-none focus:ring-2 focus:ring-[#279236]/10"
+                  className="w-32 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/10"
                 />
                 <button
                   type="submit"
                   disabled={deliveryFeeSaving}
-                  className="rounded-lg bg-[#279236] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f7a2b] disabled:opacity-60"
+                  className="ui-action rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red disabled:opacity-60"
                 >
                   {deliveryFeeSaving ? "Salvando..." : "Salvar taxa"}
                 </button>
@@ -625,7 +622,7 @@ export default function AdminProductsPage() {
                 <button
                   type="submit"
                   disabled={scheduleSaving}
-                  className="rounded-lg bg-[#279236] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f7a2b] disabled:opacity-60"
+                  className="ui-action rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red disabled:opacity-60"
                 >
                   {scheduleSaving ? "Salvando..." : "Salvar funcionamento"}
                 </button>

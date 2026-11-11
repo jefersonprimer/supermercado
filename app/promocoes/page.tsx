@@ -203,7 +203,7 @@ export default function PromotionsPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Promoções</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Promoções</h1>
             <p className="mt-1 text-sm text-gray-500">
               Descontos automáticos em produtos ou campanhas de frete grátis.
             </p>
@@ -212,7 +212,7 @@ export default function PromotionsPage() {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <Link
               href="/admin"
-              className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="ui-action rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               Voltar ao admin
             </Link>
@@ -220,7 +220,7 @@ export default function PromotionsPage() {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#279236] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#1f7a2b] sm:col-auto sm:text-sm"
+                className="ui-action col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-red-dark px-3 py-2 text-white transition hover:bg-brand-red sm:col-auto"
               >
                 <Plus className="h-4 w-4" />
                 Nova promoção
@@ -256,7 +256,7 @@ export default function PromotionsPage() {
             </p>
             <Link
               href="/login"
-              className="mt-6 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="ui-action mt-6 rounded-full bg-brand-red-dark px-5 py-2.5 text-white transition hover:bg-brand-red"
             >
               Entrar
             </Link>
@@ -273,7 +273,7 @@ export default function PromotionsPage() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#279236] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#279236]/80"
+              className="ui-action mt-6 inline-flex items-center gap-1.5 rounded-full bg-brand-red-dark px-5 py-2.5 text-white transition hover:bg-brand-red"
             >
               <Plus className="h-4 w-4" />
               Nova promoção
@@ -301,7 +301,7 @@ export default function PromotionsPage() {
                           {status.label}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-blue-600">
+                      <p className="mt-0.5 text-sm font-semibold uppercase tracking-wide text-brand-red-dark">
                         {promotion.promotion_type === "free_shipping"
                           ? "Frete grátis • loja inteira"
                           : SCOPE_LABELS[promotion.scope_type]}
@@ -313,7 +313,7 @@ export default function PromotionsPage() {
                         type="button"
                         onClick={() => openEditModal(promotion)}
                         aria-label={`Editar ${promotion.name}`}
-                        className="rounded p-1.5 text-gray-400 transition hover:bg-blue-50 hover:text-blue-600"
+                        className="rounded p-1.5 text-gray-400 transition hover:bg-brand-red-dark/10 hover:text-brand-red-dark"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -328,7 +328,7 @@ export default function PromotionsPage() {
                     </div>
                   </div>
 
-                  <p className={`mt-3 text-2xl font-extrabold ${promotion.promotion_type === "free_shipping" ? "text-emerald-600" : "text-red-600"}`}>
+                  <p className={`mt-3 text-2xl font-extrabold ${promotion.promotion_type === "free_shipping" ? "text-emerald-600" : "text-brand-red-dark"}`}>
                     {discountLabel(promotion)}
                   </p>
 

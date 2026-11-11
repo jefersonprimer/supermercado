@@ -121,28 +121,30 @@ export default function AdminOrdersPage() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#279236]"
-            >
-              <ArrowLeft className="h-4 w-4" /> Painel administrativo
-            </Link>
-            <h1 className="mt-3 text-2xl font-bold text-gray-900">
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
               Pedidos recebidos
             </h1>
             <p className="mt-1 text-sm text-gray-500">
               Revise os itens, o endereço e o horário antes de aprovar.
             </p>
           </div>
-          <button
-            onClick={() => void load()}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700"
-          >
-            <RefreshCw className="h-4 w-4" /> Atualizar
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/admin"
+              className="ui-action inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
+            >
+              Voltar ao admin
+            </Link>
+            <button
+              onClick={() => void load()}
+              className="ui-action inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-700 transition hover:bg-gray-50"
+            >
+              <RefreshCw className="h-4 w-4" /> Atualizar
+            </button>
+          </div>
         </div>
         {message && (
-          <p className="mt-4 rounded-lg bg-[#279236]/5 p-3 text-sm text-[#1f7a2b]">
+          <p className="mt-4 rounded-lg border border-brand-red-dark/20 bg-brand-red-dark/5 p-3 text-sm text-brand-red-dark">
             {message}
           </p>
         )}
@@ -253,7 +255,9 @@ export default function AdminOrdersPage() {
                             )}
                           </p>
                           <p className="mt-3 text-xs text-gray-500">
-                            Pagamento: {paymentLabels[order.payment_status] ?? order.payment_status}
+                            Pagamento:{" "}
+                            {paymentLabels[order.payment_status] ??
+                              order.payment_status}
                           </p>
                           <p className="mt-2 text-xs text-gray-500">
                             Histórico:{" "}
@@ -263,7 +267,8 @@ export default function AdminOrdersPage() {
                           </p>
                         </div>
                       </div>
-                      {(order.status === "pending_payment" || order.status === "pending") && (
+                      {(order.status === "pending_payment" ||
+                        order.status === "pending") && (
                         <div className="flex justify-end gap-2 border-t border-gray-100 px-5 pb-5 pt-4">
                           <button
                             onClick={() => void update(order.id, "cancelled")}
@@ -271,14 +276,19 @@ export default function AdminOrdersPage() {
                           >
                             Cancelar pedido
                           </button>
-                          {order.status === "pending" && ["approved", "not_required"].includes(order.payment_status) && (
-                            <button
-                              onClick={() => void update(order.id, "approved")}
-                              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-                            >
-                              Aprovar pedido
-                            </button>
-                          )}
+                          {order.status === "pending" &&
+                            ["approved", "not_required"].includes(
+                              order.payment_status,
+                            ) && (
+                              <button
+                                onClick={() =>
+                                  void update(order.id, "approved")
+                                }
+                                className="ui-action rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red"
+                              >
+                                Aprovar pedido
+                              </button>
+                            )}
                         </div>
                       )}
                       {order.status === "approved" && (
@@ -287,7 +297,7 @@ export default function AdminOrdersPage() {
                             onClick={() =>
                               void update(order.id, "out_for_delivery")
                             }
-                            className="rounded-lg bg-[#279236] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f7a2b]"
+                            className="ui-action rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red"
                           >
                             Marcar saiu para entrega
                           </button>

@@ -19,7 +19,7 @@ interface PromotionFormModalProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]";
+  "w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/20 md:text-base";
 
 const SCOPE_OPTIONS: { value: PromotionScope; label: string }[] = [
   { value: "store", label: "Loja inteira" },
@@ -55,8 +55,12 @@ export default function PromotionFormModal({
 
   const [name, setName] = useState(promotion?.name ?? "");
   const [description, setDescription] = useState(promotion?.description ?? "");
-  const [promotionType, setPromotionType] = useState<PromotionType>(promotion?.promotion_type ?? "discount");
-  const [minPurchase, setMinPurchase] = useState(String(promotion?.min_purchase ?? 0));
+  const [promotionType, setPromotionType] = useState<PromotionType>(
+    promotion?.promotion_type ?? "discount",
+  );
+  const [minPurchase, setMinPurchase] = useState(
+    String(promotion?.min_purchase ?? 0),
+  );
   const [scope, setScope] = useState<PromotionScope>(
     promotion?.scope_type ?? "store",
   );
@@ -223,7 +227,11 @@ export default function PromotionFormModal({
     event.preventDefault();
     setFeedback(null);
 
-    if (promotionType === "discount" && scope !== "store" && targets.length === 0) {
+    if (
+      promotionType === "discount" &&
+      scope !== "store" &&
+      targets.length === 0
+    ) {
       setFeedback("Selecione pelo menos um alvo para a promoção.");
       return;
     }
@@ -239,7 +247,10 @@ export default function PromotionFormModal({
         scope_type: promotionType === "free_shipping" ? "store" : scope,
         targets: promotionType === "free_shipping" ? [] : targets,
         discount_type: discountType,
-        discount_value: promotionType === "free_shipping" ? 0 : parseFloat(String(discountValue).replace(",", ".")),
+        discount_value:
+          promotionType === "free_shipping"
+            ? 0
+            : parseFloat(String(discountValue).replace(",", ".")),
         min_quantity: parseInt(minQuantity, 10) || 1,
         max_discount: maxDiscount
           ? parseFloat(String(maxDiscount).replace(",", "."))
@@ -289,16 +300,13 @@ export default function PromotionFormModal({
         aria-modal="true"
         aria-label={isEditing ? "Editar promoção" : "Nova promoção"}
         onMouseDown={(event) => event.stopPropagation()}
-        className="flex h-dvh max-h-dvh w-full max-w-none flex-col overflow-hidden rounded-none bg-white shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
+        className="flex h-dvh max-h-dvh w-full max-w-none flex-col overflow-hidden rounded-none bg-white shadow-2xl [&_input:focus]:border-brand-red [&_input:focus]:ring-2 [&_input:focus]:ring-brand-red/20 [&_select:focus]:border-brand-red [&_select:focus]:ring-2 [&_select:focus]:ring-brand-red/20 sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
       >
         <div className="flex items-center justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-base font-bold text-gray-900">
+            <h2 className="text-xl font-medium tracking-tight text-gray-900">
               {isEditing ? "Editar promoção" : "Nova promoção"}
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
-              Crie descontos automáticos ou promoções de frete grátis.
-            </p>
           </div>
           <button
             type="button"
@@ -320,7 +328,7 @@ export default function PromotionFormModal({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Nome *
                 </label>
                 <input
@@ -335,7 +343,7 @@ export default function PromotionFormModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Descrição
                 </label>
                 <input
@@ -349,7 +357,7 @@ export default function PromotionFormModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+              <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                 Tipo de promoção *
               </label>
               <select
@@ -365,13 +373,15 @@ export default function PromotionFormModal({
                 className={inputClass}
               >
                 <option value="discount">Desconto em produtos</option>
-                <option value="free_shipping">Frete grátis por compra mínima</option>
+                <option value="free_shipping">
+                  Frete grátis por compra mínima
+                </option>
               </select>
             </div>
 
             {promotionType === "free_shipping" && (
               <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-                <label className="mb-1 block text-xs font-semibold uppercase text-emerald-900">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-emerald-900">
                   Compra mínima para frete grátis (R$)
                 </label>
                 <input
@@ -384,32 +394,35 @@ export default function PromotionFormModal({
                   className={inputClass}
                 />
                 <p className="mt-1 text-xs text-emerald-800">
-                  O frete será grátis em pedidos iguais ou acima deste valor durante a validade da promoção.
+                  O frete será grátis em pedidos iguais ou acima deste valor
+                  durante a validade da promoção.
                 </p>
               </div>
             )}
 
-            {promotionType === "discount" && <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                Onde a promoção vale *
-              </label>
-              <select
-                value={scope}
-                onChange={(event) =>
-                  handleScopeChange(event.target.value as PromotionScope)
-                }
-                className={inputClass}
-              >
-                {SCOPE_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>}
+            {promotionType === "discount" && (
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                  Onde a promoção vale *
+                </label>
+                <select
+                  value={scope}
+                  onChange={(event) =>
+                    handleScopeChange(event.target.value as PromotionScope)
+                  }
+                  className={inputClass}
+                >
+                  {SCOPE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {promotionType === "free_shipping" ? null : scope === "store" ? (
-              <p className="rounded-lg border border-[#279236]/20 bg-[#279236]/5 px-3 py-2.5 text-xs font-medium text-[#1f7a2b]">
+              <p className="rounded-lg border border-brand-red-dark/20 bg-brand-red-dark/5 px-3 py-2.5 text-sm font-medium text-brand-red-dark">
                 A promoção será aplicada automaticamente a todos os produtos da
                 loja.
               </p>
@@ -443,7 +456,7 @@ export default function PromotionFormModal({
                             type="checkbox"
                             checked={isTargetSelected(option.value)}
                             onChange={() => toggleTarget(option.value)}
-                            className="h-4 w-4 shrink-0 rounded border-gray-300 accent-[#279236]"
+                            className="h-4 w-4 shrink-0 rounded border-gray-300 accent-brand-red-dark"
                           />
                           <span className="truncate">{option.label}</span>
                         </label>
@@ -454,108 +467,112 @@ export default function PromotionFormModal({
               </div>
             )}
 
-            {promotionType === "discount" && <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Tipo de desconto *
-                </label>
-                <select
-                  value={discountType}
-                  onChange={(event) =>
-                    setDiscountType(
-                      event.target.value as
-                        | "percentage"
-                        | "fixed"
-                        | "fixed_price",
-                    )
-                  }
-                  className={inputClass}
-                >
-                  <option value="percentage">Percentual (%)</option>
-                  <option value="fixed">Valor fixo por unidade (R$)</option>
-                  <option value="fixed_price">
-                    Preço fixo por unidade (R$)
-                  </option>
-                </select>
-              </div>
+            {promotionType === "discount" && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Tipo de desconto *
+                  </label>
+                  <select
+                    value={discountType}
+                    onChange={(event) =>
+                      setDiscountType(
+                        event.target.value as
+                          | "percentage"
+                          | "fixed"
+                          | "fixed_price",
+                      )
+                    }
+                    className={inputClass}
+                  >
+                    <option value="percentage">Percentual (%)</option>
+                    <option value="fixed">Valor fixo por unidade (R$)</option>
+                    <option value="fixed_price">
+                      Preço fixo por unidade (R$)
+                    </option>
+                  </select>
+                </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Valor *
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  value={discountValue}
-                  onChange={(event) => setDiscountValue(event.target.value)}
-                  placeholder={discountType === "percentage" ? "10" : "19.90"}
-                  className={inputClass}
-                />
-              </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Valor *
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    value={discountValue}
+                    onChange={(event) => setDiscountValue(event.target.value)}
+                    placeholder={discountType === "percentage" ? "10" : "19.90"}
+                    className={inputClass}
+                  />
+                </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Quantidade mínima
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={minQuantity}
-                  onChange={(event) => setMinQuantity(event.target.value)}
-                  className={inputClass}
-                />
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Quantidade mínima
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value={minQuantity}
+                    onChange={(event) => setMinQuantity(event.target.value)}
+                    className={inputClass}
+                  />
+                </div>
               </div>
-            </div>}
+            )}
 
-            {promotionType === "discount" && <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Desconto máximo (R$)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={maxDiscount}
-                  onChange={(event) => setMaxDiscount(event.target.value)}
-                  placeholder="Sem limite"
-                  className={inputClass}
-                />
-              </div>
+            {promotionType === "discount" && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Desconto máximo (R$)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={maxDiscount}
+                    onChange={(event) => setMaxDiscount(event.target.value)}
+                    placeholder="Sem limite"
+                    className={inputClass}
+                  />
+                </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Selo / badge
-                </label>
-                <input
-                  type="text"
-                  maxLength={40}
-                  value={badgeLabel}
-                  onChange={(event) => setBadgeLabel(event.target.value)}
-                  placeholder="Ex: 20% OFF"
-                  className={inputClass}
-                />
-              </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Selo / badge
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    value={badgeLabel}
+                    onChange={(event) => setBadgeLabel(event.target.value)}
+                    placeholder="Ex: 20% OFF"
+                    className={inputClass}
+                  />
+                </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
-                  Prioridade
-                </label>
-                <input
-                  type="number"
-                  step="1"
-                  value={priority}
-                  onChange={(event) => setPriority(event.target.value)}
-                  className={inputClass}
-                />
-                <p className="mt-1 text-[11px] text-gray-400">
-                  Maior prioridade vence quando não acumulável.
-                </p>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                    Prioridade
+                  </label>
+                  <input
+                    type="number"
+                    step="1"
+                    value={priority}
+                    onChange={(event) => setPriority(event.target.value)}
+                    className={inputClass}
+                  />
+                  <p className="mt-1 text-[11px] text-gray-400">
+                    Maior prioridade vence quando não acumulável.
+                  </p>
+                </div>
               </div>
-            </div>}
+            )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
@@ -597,7 +614,7 @@ export default function PromotionFormModal({
                   onChange={(event) =>
                     setCombinableWithCoupon(event.target.checked)
                   }
-                  className="h-4 w-4 rounded border-gray-300 accent-[#279236]"
+                  className="h-4 w-4 rounded border-gray-300 accent-brand-red-dark"
                 />
                 <span>Permitir acumular com cupom de desconto</span>
               </label>
@@ -607,7 +624,7 @@ export default function PromotionFormModal({
                   type="checkbox"
                   checked={active}
                   onChange={(event) => setActive(event.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 accent-[#279236]"
+                  className="h-4 w-4 rounded border-gray-300 accent-brand-red-dark"
                 />
                 <span>Promoção ativa</span>
               </label>
@@ -618,14 +635,14 @@ export default function PromotionFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="ui-action rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[#279236] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1f7a2b] disabled:opacity-70"
+              className="ui-action rounded-lg bg-brand-red-dark px-5 py-2 text-white transition hover:bg-brand-red disabled:opacity-70"
             >
               {submitting
                 ? "Salvando..."

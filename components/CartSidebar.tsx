@@ -6,7 +6,6 @@ import {
   Minus,
   Package,
   Plus,
-  ShoppingBag,
   ShoppingCart,
   Trash2,
   X,
@@ -119,7 +118,7 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
             <Link
               href="/"
               onClick={onClose}
-              className="mt-6 rounded-full border border-[#A01717] px-4 py-3 text-sm font-semibold text-[#A01717] transition hover:bg-gray-100"
+            className="ui-action mt-6 rounded-full border border-brand-red-dark px-4 py-3 text-brand-red-dark transition hover:bg-brand-red-dark hover:text-white"
             >
               Ver produtos
             </Link>
@@ -197,7 +196,7 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
                           <Link
                             href={`/produto/${product.slug}`}
                             onClick={onClose}
-                            className="line-clamp-3 text-sm font-normal text-gray-800"
+                            className="line-clamp-3 text-sm font-medium text-gray-800 transition-colors hover:text-brand-red-dark md:text-base"
                           >
                             {product.name}
                           </Link>
@@ -208,9 +207,9 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
                               </span>
                             )}
                             <span
-                              className={`text-base font-medium ${
+                              className={`text-lg font-semibold md:text-xl ${
                                 hasLinePromotion
-                                  ? "text-red-600"
+                                  ? "text-brand-red-dark"
                                   : "text-gray-900"
                               }`}
                             >
@@ -227,18 +226,18 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
                         </div>
 
                         <div className="mt-2 flex items-center justify-between gap-2">
-                          <div className="flex items-center rounded-full border border-[#A01717]/25 bg-white p-1">
+                          <div className="flex items-center rounded-full border border-brand-red-dark/25 bg-white p-1">
                             <button
                               type="button"
                               onClick={() =>
                                 setCartQuantity(product, quantity - 1)
                               }
                               aria-label="Diminuir quantidade"
-                              className="flex items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100"
+                              className="flex items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100"
                             >
                               <Minus size={24} />
                             </button>
-                            <span className="min-w-5 flex-1 border-l border-r border-gray-200 px-2 text-center text-sm font-medium text-[#363148]">
+                            <span className="min-w-5 flex-1 border-l border-r border-gray-200 px-2 text-center text-base font-semibold text-gray-800">
                               {quantity}
                             </span>
                             <button
@@ -248,7 +247,7 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
                               }
                               disabled={quantity >= product.stock}
                               aria-label="Aumentar quantidade"
-                              className="flex items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
+                              className="flex items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
                             >
                               <Plus size={24} />
                             </button>
@@ -256,10 +255,10 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
 
                           <div className="flex items-center gap-2">
                             <span className="text-right">
-                              <span className="block text-[10px] text-gray-500">
+                              <span className="block text-xs text-gray-500">
                                 Total
                               </span>
-                              <span className="block text-base font-semibold text-gray-900">
+                              <span className="block text-lg font-bold text-gray-900">
                                 {currencyFormatter.format(lineTotal)}
                               </span>
                             </span>
@@ -287,7 +286,7 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
                   <dd>{currencyFormatter.format(total)}</dd>
                 </div>
                 {promotionsDiscount > 0 && (
-                  <div className="flex items-center justify-between font-medium text-[#A01717]">
+                <div className="flex items-center justify-between font-semibold text-brand-red-dark">
                     <dt>Promoções</dt>
                     <dd>-{currencyFormatter.format(promotionsDiscount)}</dd>
                   </div>
@@ -313,14 +312,14 @@ export default function CartSidebar({ open, onClose }: CartSidebarProps) {
               <Link
                 href="/carrinho"
                 onClick={onClose}
-                className="mt-4 flex w-full items-center justify-center rounded-full bg-[#A01717] px-4 py-3 text-sm font-normal text-white transition hover:bg-[#C10000]"
+                className="ui-action mt-4 flex w-full items-center justify-center rounded-full bg-brand-red-dark px-4 py-3 text-white transition hover:bg-brand-red"
               >
                 Ver carrinho
               </Link>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-2 w-full rounded-full border border-gray-200 bg-white px-4 py-3 text-sm font-normal text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2 hover:cursor-pointer"
+                className="ui-action mt-2 w-full cursor-pointer rounded-full border border-gray-200 bg-white px-4 py-3 text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2"
               >
                 Continuar comprando
               </button>

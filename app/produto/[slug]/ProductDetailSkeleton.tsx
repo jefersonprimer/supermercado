@@ -1,5 +1,3 @@
-import SubHeader from "@/components/SubHeader";
-
 function Placeholder({ className = "" }: { className?: string }) {
   return (
     <div
@@ -12,7 +10,6 @@ function Placeholder({ className = "" }: { className?: string }) {
 export default function ProductDetailSkeleton() {
   return (
     <main className="flex-1 bg-white" aria-busy="true" aria-label="Carregando produto">
-      <SubHeader />
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-6 hidden items-center gap-2 lg:flex" aria-hidden="true">
           <Placeholder className="h-3 w-24" />

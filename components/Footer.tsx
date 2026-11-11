@@ -4,6 +4,7 @@ import { Clock, MapPin, Phone } from "lucide-react";
 import { InstagramIcon } from "@/components/InstagramIcon";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { siteUrl } from "@/lib/seo";
 
 const storeInfo = {
   name: "Supermercado Bertoletti",
@@ -91,8 +92,8 @@ export default function Footer({ theme = "light" }: FooterProps) {
   const content = (
     <footer className="border-t border-gray-200 bg-white text-slate-600">
       <section className="pb-8 pt-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className={`flex flex-col gap-5 rounded-2xl px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${theme === "dark" ? "bg-white/5" : "bg-gray-50"}`}>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:flex-row lg:items-stretch lg:px-8">
+          <div className={`flex w-full max-w-2xl flex-col gap-4 rounded-2xl border px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${theme === "dark" ? "border-white/10 bg-white/5" : "border-gray-100 bg-gray-50"}`}>
             <div className="flex items-start gap-4 sm:items-center">
               <div
                 className={
@@ -103,27 +104,16 @@ export default function Footer({ theme = "light" }: FooterProps) {
               >
                 <WhatsAppIcon className="h-7 w-7" />
               </div>
-              <div>
-                <h2 className="text-base font-semibold text-gray-900 sm:text-lg">
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold leading-snug text-gray-900 sm:text-lg">
                   Tire suas dúvidas por WhatsApp
                 </h2>
-                <p
-                  className={
-                    theme === "dark"
-                      ? "mt-1 text-sm text-white/60"
-                      : "mt-1 text-sm text-gray-600"
-                  }
-                >
-                  Fale com a nossa equipe e consulte os produtos e ofertas.
+                <p className={theme === "dark" ? "mt-1.5 text-sm text-white/55" : "mt-1.5 text-sm text-gray-600"}>
+                  Produtos, ofertas e atendimento da nossa equipe.
                 </p>
-                <p
-                  className={
-                    theme === "dark"
-                      ? "text-xs text-white/40"
-                      : "text-xs text-gray-500"
-                  }
-                >
-                  Atendimento pelo número oficial do supermercado.
+                <p className={theme === "dark" ? "mt-2 text-xs font-medium text-white/40" : "mt-2 text-xs font-medium text-gray-500"}>
+                  <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#25D366] align-middle" aria-hidden="true" />
+                  Número oficial do supermercado
                 </p>
               </div>
             </div>
@@ -134,13 +124,36 @@ export default function Footer({ theme = "light" }: FooterProps) {
               rel="noopener noreferrer"
               className={
                 theme === "dark"
-                  ? "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#20BD5A]"
-                  : "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#20BD5A]"
+                  ? "ui-action inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-white transition hover:bg-[#20BD5A]"
+                  : "ui-action inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-white transition-colors hover:bg-[#20BD5A]"
               }
             >
               <WhatsAppIcon className="h-4 w-4" />
               Acessar WhatsApp
             </a>
+          </div>
+
+          <div className={`flex w-full flex-col items-center gap-4 rounded-2xl px-5 py-5 text-center sm:flex-row sm:text-left lg:max-w-md ${theme === "dark" ? "bg-white/5" : "bg-gray-50"}`}>
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=144x144&margin=4&data=${encodeURIComponent(siteUrl.toString())}`}
+              alt="QR code para acessar o aplicativo Bertoletti"
+              width={112}
+              height={112}
+              loading="lazy"
+              className="h-28 w-28 shrink-0 rounded-lg bg-white p-1"
+            />
+            <div>
+              <h2 className="text-base font-semibold text-gray-900 sm:text-lg">
+                Nosso aplicativo
+              </h2>
+              <p className={theme === "dark" ? "mt-1 text-sm text-white/60" : "mt-1 text-sm text-gray-600"}>
+                Aponte a câmera do seu celular para baixar nosso aplicativo.
+              </p>
+              <div className={`mt-3 flex items-center justify-center gap-4 sm:justify-start ${theme === "dark" ? "text-white/60" : "text-gray-600"}`} aria-label="Disponível para Apple e Android">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" aria-label="Apple"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" aria-label="Android"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.394-.5927-.324-1.3304.1563-1.6504.4727-.315 1.1812-.1086 1.582.4942zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z" /></svg>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -172,7 +185,7 @@ export default function Footer({ theme = "light" }: FooterProps) {
                 />
               </Link>
 
-              <p className="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
+              <p className="max-w-sm text-sm leading-relaxed text-slate-500 md:text-base">
                 Há mais de 50 anos fazendo parte da vida de Frederico Westphalen,
                 com variedade, qualidade e atendimento próximo para a sua família.
               </p>
@@ -248,11 +261,11 @@ export default function Footer({ theme = "light" }: FooterProps) {
             {/* Quick Links */}
             <div className="space-y-3">
               <h4
-                className={`text-xs font-bold uppercase tracking-wider ${theme === "dark" ? "text-white/30" : "text-gray-900"}`}
+                className={`text-sm font-bold uppercase tracking-wider md:text-base ${theme === "dark" ? "text-white/30" : "text-gray-900"}`}
               >
                 Navegação
               </h4>
-              <ul className="space-y-2 text-xs">
+              <ul className="ui-action space-y-2">
                 {footerNavLinks.map((link) => (
                   <li key={link.href}>
                     <Link
@@ -261,10 +274,10 @@ export default function Footer({ theme = "light" }: FooterProps) {
                         link.highlight
                           ? theme === "dark"
                             ? "font-medium text-white/50 hover:text-white/80"
-                            : "font-medium text-gray-600 hover:text-gray-900"
+                            : "font-medium text-brand-red-dark hover:text-brand-red"
                           : theme === "dark"
-                            ? "text-white/50 hover:text-[#C10000]"
-                            : "text-gray-600 hover:text-[#C10000]"
+                            ? "text-white/50 hover:text-brand-red"
+                            : "text-gray-600 hover:text-brand-red"
                       }`}
                     >
                       {link.label}
@@ -277,11 +290,11 @@ export default function Footer({ theme = "light" }: FooterProps) {
             {/* Contact & Hours */}
             <div className="space-y-3">
               <h4
-                className={`text-xs font-bold uppercase tracking-wider ${theme === "dark" ? "text-white/30" : "text-gray-900"}`}
+                className={`text-sm font-bold uppercase tracking-wider md:text-base ${theme === "dark" ? "text-white/30" : "text-gray-900"}`}
               >
                 Atendimento em FW
               </h4>
-              <div className="space-y-2.5 text-xs text-gray-600">
+              <div className="space-y-2.5 text-sm text-gray-600 md:text-base">
                 <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                   <span>
@@ -294,18 +307,18 @@ export default function Footer({ theme = "light" }: FooterProps) {
                   <Clock className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
                   <div>
                     <p>{storeInfo.businessHoursWeekday}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">
+                    <p className="mt-0.5 text-xs text-gray-400 md:text-sm">
                       {storeInfo.businessHoursWeekend}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-gray-400 shrink-0" />
-                  <a href={`tel:${storeInfo.phoneNumber}`} className="hover:text-[#C10000]">{storeInfo.phone}</a>
+                  <a href={`tel:${storeInfo.phoneNumber}`} className="transition-colors hover:text-brand-red">{storeInfo.phone}</a>
                 </div>
                 <div className="flex items-center gap-2">
                   <WhatsAppIcon className="w-4 h-4 text-gray-400 shrink-0" />
-                  <a href={`https://wa.me/${storeInfo.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="hover:text-[#C10000]">{storeInfo.whatsappDisplay}</a>
+                  <a href={`https://wa.me/${storeInfo.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-brand-red">{storeInfo.whatsappDisplay}</a>
                 </div>
               </div>
             </div>
@@ -316,11 +329,11 @@ export default function Footer({ theme = "light" }: FooterProps) {
           <div className="flex flex-col gap-4 border-t border-gray-100 py-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2
-                className={`text-sm font-bold ${theme === "dark" ? "text-white/80" : "text-gray-900"}`}
+                className={`text-base font-bold ${theme === "dark" ? "text-white/80" : "text-gray-900"}`}
               >
                 Formas de pagamento
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-sm text-gray-500">
                 Consulte as opções disponíveis no fechamento do pedido.
               </p>
             </div>
@@ -344,7 +357,7 @@ export default function Footer({ theme = "light" }: FooterProps) {
 
         {/* Informações comerciais */}
         <div className="bg-neutral-100 text-neutral-600 border-y border-neutral-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-[11px] leading-relaxed space-y-2">
+          <div className="mx-auto max-w-7xl space-y-2 px-4 py-6 text-xs leading-relaxed sm:px-6 md:text-sm lg:px-8">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-neutral-800">
               <span>Supermercado Bertoletti</span>
               <span>·</span>
@@ -363,12 +376,12 @@ export default function Footer({ theme = "light" }: FooterProps) {
 
         {/* Bottom copyright line */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="py-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+          <div className="flex flex-col items-center justify-between gap-2 py-6 text-sm text-gray-500 sm:flex-row md:text-base">
             <p>
               © 2026 {storeInfo.name}. Todos os direitos reservados.
               Frederico Westphalen - RS.
             </p>
-            <p className="flex items-center gap-1 text-[11px]">
+            <p className="flex items-center gap-1 text-sm">
               Qualidade e variedade pertinho de você
             </p>
           </div>

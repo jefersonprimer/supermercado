@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   Check,
   Loader2,
   Minus,
   Package,
   Plus,
-  ShoppingBag,
   ShoppingCart,
   Tag,
   Trash2,
@@ -266,7 +264,9 @@ export default function CartPage() {
   return (
     <main className="flex-1 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="mt-4 text-xl font-medium text-gray-900">Meu Carrinho</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+          Meu carrinho
+        </h1>
 
         {items.length === 0 ? (
           <div className="mt-6 flex flex-col items-center rounded-2xl border border-gray-200 bg-white px-4 py-16 text-center">
@@ -282,7 +282,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/"
-              className="mt-6 rounded-full border border-[#A01717] px-4 py-3 text-sm font-semibold text-[#A01717] transition hover:bg-gray-100"
+              className="ui-action mt-6 rounded-full border border-brand-red-dark px-4 py-3 text-brand-red-dark transition hover:bg-brand-red-dark hover:text-white"
             >
               Ver produtos
             </Link>
@@ -357,7 +357,7 @@ export default function CartPage() {
                       <div className="min-w-0">
                         <Link
                           href={`/produto/${product.slug}`}
-                          className="block truncate text-sm font-normal text-gray-800 transition-colors hover:text-[#1f7a2b] hover:underline"
+                          className="block truncate text-sm font-medium text-gray-800 transition-colors hover:text-brand-red-dark hover:underline md:text-base"
                         >
                           {product.name}
                         </Link>
@@ -369,9 +369,9 @@ export default function CartPage() {
                             </span>
                           )}
                           <span
-                            className={`text-base font-medium ${
+                            className={`text-lg font-semibold md:text-xl ${
                               hasLinePromotion
-                                ? "text-red-600"
+                                ? "text-brand-red-dark"
                                 : "text-gray-900"
                             }`}
                           >
@@ -383,7 +383,7 @@ export default function CartPage() {
                             / {packageLabel}
                           </span>
                           {promotion?.badge_label && (
-                            <span className="rounded-full bg-red-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-red-600">
+                            <span className="rounded-full bg-brand-red-dark/10 px-1.5 py-0.5 text-xs font-bold uppercase text-brand-red-dark">
                               {promotion.badge_label}
                             </span>
                           )}
@@ -391,18 +391,18 @@ export default function CartPage() {
                       </div>
 
                       <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:justify-center">
-                        <div className="flex items-center rounded-full border border-[#A01717]/25 bg-white p-1">
+                        <div className="flex items-center rounded-full border border-brand-red-dark/25 bg-white p-1">
                           <button
                             type="button"
                             onClick={() =>
                               setCartQuantity(product, quantity - 1)
                             }
                             aria-label="Diminuir quantidade"
-                            className="flex items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100"
+                            className="flex items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100"
                           >
                             <Minus size={24} />
                           </button>
-                          <span className="min-w-5 flex-1 border-l border-r border-gray-200 px-2 text-center text-sm font-medium text-[#363148]">
+                          <span className="min-w-5 flex-1 border-l border-r border-gray-200 px-2 text-center text-base font-semibold text-gray-800">
                             {quantity}
                           </span>
                           <button
@@ -412,7 +412,7 @@ export default function CartPage() {
                             }
                             disabled={quantity >= product.stock}
                             aria-label="Aumentar quantidade"
-                            className="flex items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
+                            className="flex items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
                           >
                             <Plus size={24} />
                           </button>
@@ -425,10 +425,10 @@ export default function CartPage() {
                                 {currencyFormatter.format(unitPrice * quantity)}
                               </span>
                             )}
-                            <span className="block text-[10px] text-gray-500">
+                            <span className="block text-xs text-gray-500">
                               Total
                             </span>
-                            <span className="block text-base font-semibold text-gray-900">
+                            <span className="block text-lg font-bold text-gray-900">
                               {currencyFormatter.format(lineTotal)}
                             </span>
                           </div>
@@ -451,7 +451,7 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-xs font-semibold text-gray-500 transition-colors hover:text-red-600"
+                  className="ui-action text-gray-500 transition-colors hover:text-brand-red-dark"
                 >
                   Limpar carrinho
                 </button>
@@ -459,7 +459,7 @@ export default function CartPage() {
             </div>
 
             <aside className="rounded-2xl border border-gray-200 bg-white p-5 lg:sticky lg:top-24">
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-lg font-bold text-gray-900 md:text-xl">
                 Resumo do pedido
               </h2>
 
@@ -505,7 +505,7 @@ export default function CartPage() {
                   <form onSubmit={handleApplyCoupon} className="space-y-2">
                     <label
                       htmlFor="coupon-code"
-                      className="block text-xs font-medium uppercase text-gray-700"
+                      className="block text-xs font-normal uppercase text-gray-700"
                     >
                       Cupom de desconto
                     </label>
@@ -524,7 +524,7 @@ export default function CartPage() {
                       <button
                         type="submit"
                         disabled={couponLoading}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-gray-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-black disabled:opacity-70"
+                        className="ui-action inline-flex items-center gap-1.5 rounded-lg bg-gray-800 px-3 py-2 text-white transition hover:bg-gray-900 disabled:opacity-70"
                       >
                         {couponLoading ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -553,13 +553,13 @@ export default function CartPage() {
                   <dd>{currencyFormatter.format(total)}</dd>
                 </div>
                 {promotionsDiscount > 0 && (
-                  <div className="flex items-center justify-between font-medium text-emerald-600">
+                <div className="flex items-center justify-between font-semibold text-brand-red-dark">
                     <dt>Promoções</dt>
                     <dd>-{currencyFormatter.format(promotionsDiscount)}</dd>
                   </div>
                 )}
                 {coupon && discount > 0 && (
-                  <div className="flex items-center justify-between font-medium text-emerald-600">
+                  <div className="flex items-center justify-between font-semibold text-brand-red-dark">
                     <dt>Desconto ({coupon.code})</dt>
                     <dd>-{currencyFormatter.format(discount)}</dd>
                   </div>
@@ -597,13 +597,13 @@ export default function CartPage() {
                   setCheckoutError(null);
                   setCheckoutOpen(true);
                 }}
-                className="mt-5 flex w-full items-center justify-center rounded-full bg-[#279236] px-4 py-3 text-sm font-normal text-white transition hover:bg-[#1f7a2b] cursor-pointer"
+                className="ui-action mt-5 flex w-full cursor-pointer items-center justify-center rounded-full bg-brand-red-dark px-4 py-3 text-white transition hover:bg-brand-red"
               >
                 Agendar e finalizar pedido
               </button>
               <Link
                 href="/"
-                className="mt-3 flex w-full items-center justify-center rounded-full border border-gray-200 px-4 py-2.5 text-sm font-normal text-gray-600 hover:bg-gray-50"
+                className="ui-action mt-3 flex w-full items-center justify-center rounded-full border border-gray-200 px-4 py-2.5 text-gray-600 transition hover:bg-gray-50"
               >
                 Continuar comprando
               </Link>
@@ -625,17 +625,13 @@ export default function CartPage() {
             className="flex h-dvh max-h-dvh w-full max-w-none flex-col overflow-hidden rounded-none bg-white shadow-2xl sm:my-auto sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:rounded-2xl"
           >
             <header className="flex items-start justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
-              <div>
-                <h2
-                  id="checkout-title"
-                  className="text-lg font-bold text-gray-900"
-                >
-                  Endereço e entrega
-                </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  Informe onde e quando deseja receber o pedido.
-                </p>
-              </div>
+              <h2
+                id="checkout-title"
+                className="text-xl font-medium text-gray-900"
+              >
+                Endereço e entrega
+              </h2>
+
               <button
                 type="button"
                 onClick={() => setCheckoutOpen(false)}
@@ -671,13 +667,13 @@ export default function CartPage() {
                         )
                           void lookupCep();
                       }}
-                      className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal"
+                      className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-gray-900 transition focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/20 md:text-base"
                     />
                     <button
                       type="button"
                       onClick={() => void lookupCep()}
                       disabled={cepLoading}
-                      className="shrink-0 rounded-lg border border-gray-200 px-3 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                      className="ui-action shrink-0 rounded-lg border border-gray-200 px-3 py-2 text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
                     >
                       {cepLoading ? "Buscando..." : "Buscar CEP"}
                     </button>
@@ -820,13 +816,13 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={() => setCheckoutOpen(false)}
-                  className="rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-700 cursor-pointer hover:bg-gray-50"
+                  className="ui-action cursor-pointer rounded-lg border border-gray-200 px-4 py-2 text-gray-700 transition hover:bg-gray-50"
                 >
                   Voltar ao carrinho
                 </button>
                 <button
                   disabled={checkoutLoading || Boolean(scheduleError)}
-                  className="rounded-xl bg-[#279236] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1f7a2b] disabled:opacity-60 cursor-pointer"
+                  className="ui-action cursor-pointer rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red disabled:opacity-60"
                 >
                   {checkoutLoading
                     ? "Preparando pagamento..."

@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import CartToast from "@/components/CartToast";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import CookieConsent from "@/components/CookieConsent";
+import SubHeader from "./SubHeader";
 
 const BLACK_WEEK_ROUTES = ["/black-week"];
 
@@ -18,13 +19,21 @@ function ConditionalShellContent({ children }: { children: React.ReactNode }) {
   const isBlackWeek = BLACK_WEEK_ROUTES.some(
     (route) => pathname === route || pathname.startsWith(route + "/"),
   );
-  const isAuthPage = ["/login", "/signup", "/cadastro", "/recuperar-senha"].some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
-  );
+  const isAuthPage = [
+    "/login",
+    "/signup",
+    "/cadastro",
+    "/recuperar-senha",
+  ].some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   if (isBlackWeek) {
     // A rota /black-week tem seu próprio layout com header/subheader temáticos
-    return <>{children}<CookieConsent /></>;
+    return (
+      <>
+        {children}
+        <CookieConsent />
+      </>
+    );
   }
 
   if (isAuthPage) {
@@ -42,6 +51,7 @@ function ConditionalShellContent({ children }: { children: React.ReactNode }) {
     <>
       <AnnouncementBar />
       <Header />
+      <SubHeader />
 
       <CartToast />
       {children}

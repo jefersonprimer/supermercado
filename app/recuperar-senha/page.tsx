@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, CheckCircle2, KeyRound, Loader2, Mail } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import PasswordInput from "@/components/PasswordInput";
 
 type Step = "email" | "code" | "password" | "done";
@@ -90,7 +90,7 @@ export default function RecoverPasswordPage() {
     <main className="flex flex-1 items-center justify-center bg-white px-4 py-10 sm:px-6">
       <section className="w-full max-w-md space-y-7 rounded-2xl sm:border border-gray-100 bg-white p-6 sm:p-10">
         <header className="space-y-3 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
             {title}
           </h1>
         </header>
@@ -129,18 +129,18 @@ export default function RecoverPasswordPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="seuemail@exemplo.com"
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base text-gray-900 outline-none transition focus:border-[#A01717] focus:bg-white focus:ring-2 focus:ring-[#A01717]/15"
+                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base text-gray-900 outline-none transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/20"
               />
             </div>
             <Link
               href="/login"
-              className="flex items-center justify-end gap-2 text-sm font-medium text-gray-600 transition hover:text-[#A01717] hover:underline"
+              className="ui-action flex items-center justify-end gap-2 text-gray-600 transition hover:text-brand-red-dark hover:underline"
             >
               Voltar para entrar
             </Link>
             <button
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-base font-medium text-white bg-[#A01717] hover:bg-[#C10000] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#A01717] transition disabled:opacity-70 disabled:cursor-not-allowed shadow-sm sm:py-3 sm:text-sm"
+              className="ui-action flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-red-dark px-4 py-4 text-white shadow-sm transition hover:bg-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />} Enviar
               código
@@ -169,12 +169,12 @@ export default function RecoverPasswordPage() {
                   setCode(event.target.value.replace(/\D/g, ""))
                 }
                 placeholder="000000"
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-center text-2xl font-semibold tracking-[0.4em] text-gray-900 outline-none transition focus:border-[#A01717] focus:bg-white focus:ring-2 focus:ring-[#A01717]/15"
+                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-center text-2xl font-semibold tracking-[0.4em] text-gray-900 outline-none transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/20"
               />
             </div>
             <button
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-base font-medium text-white bg-[#A01717] hover:bg-[#C10000] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#A01717] transition disabled:opacity-70 disabled:cursor-not-allowed shadow-sm sm:py-3 sm:text-sm"
+              className="ui-action flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-red-dark px-4 py-4 text-white shadow-sm transition hover:bg-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />} Validar
               código
@@ -186,7 +186,7 @@ export default function RecoverPasswordPage() {
                 setMessage("");
                 setError("");
               }}
-              className="w-full text-sm font-medium text-[#A01717] hover:underline"
+              className="ui-action w-full text-brand-red-dark hover:underline"
             >
               Usar outro e-mail
             </button>
@@ -229,7 +229,7 @@ export default function RecoverPasswordPage() {
             </div>
             <button
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-base font-medium text-white bg-[#A01717] hover:bg-[#C10000] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#A01717] transition disabled:opacity-70 disabled:cursor-not-allowed shadow-sm sm:py-3 sm:text-sm"
+              className="ui-action flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-red-dark px-4 py-4 text-white shadow-sm transition hover:bg-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />} Salvar
               nova senha
@@ -240,7 +240,7 @@ export default function RecoverPasswordPage() {
         {step === "done" && (
           <Link
             href="/login"
-            className="block w-full rounded-xl bg-[#A01717] px-4 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#C10000]"
+            className="ui-action block w-full rounded-xl bg-brand-red-dark px-4 py-3.5 text-center text-white transition hover:bg-brand-red"
           >
             Ir para o login
           </Link>

@@ -10,7 +10,7 @@ import ImageCarousel, { type CarouselImage } from "@/components/ImageCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
 import WeeklyOffersCarousel from "@/components/WeeklyOffersCarousel";
 import type { Product } from "@/types/product";
-import SubHeader from "@/components/SubHeader";
+
 import HomeBanner from "@/components/HomeBanner";
 
 const HOME_BANNERS: CarouselImage[] = [
@@ -27,26 +27,26 @@ const HOME_BANNERS: CarouselImage[] = [
     href: "/ofertas",
   },
   {
-    src: "/banners/Clube de Ofertas Super Bertoletti.png",
-    mobileSrc: "/banners/Fanfar Green Sunscreen Sale Banner-mobile.png",
-    alt: "Produtos de proteção solar ate 70% de desconto",
+    src: "/banners/11.11 Black Friday Coupon Banner.png",
+    mobileSrc: "/banners/11.11 Black Friday Sale Banner.png",
+    alt: "black friday Bertoletti",
     href: "/ofertas",
   },
   {
-    src: "/banners/Fanfar Infantil_ Ofertas em Verde.png",
-    mobileSrc: "/banners/Fanfar Infantil_ Ofertas em Verde.png-mobile.png",
-    alt: "Produtos infantil ate 50% off",
+    src: "/banners/Semana do Supermercado_ Cupom Especial.png",
+    mobileSrc: "/banners/Supermercado em Oferta_ R$ 5 OFF.png",
+    alt: "cupom especial",
     href: "/ofertas",
   },
   {
-    src: "/banners/Mantenha Seu Tratamento com Desconto.png",
+    src: "/banners/Spaten Beer Combo Promotion (1).png",
     alt: "Mantenha Seu Tratamento com Desconto ate 75% off",
-    mobileSrc: "/banners/Mantenha Seu Tratamento com Desconto-mobile.png",
+    mobileSrc: "/banners/Spaten Beer Combo Promotion.png",
     href: "/ofertas",
   },
   {
-    src: "/banners/Green Bath & Wellness Sale.png",
-    mobileSrc: "/banners/Green Bath & Wellness Sale-mobile.png",
+    src: "/banners/Suzano Supermarket Week Coupon Banner.png",
+    mobileSrc: "/banners/Super Bertoletti_ Semana do Supermercado.png",
     alt: "Green Bath & Wellness Sale",
     href: "/ofertas",
   },
@@ -327,7 +327,6 @@ export default function HomeContent({
 
   return (
     <main className="flex-1 bg-white">
-      <SubHeader />
       <HomeBanner />
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">

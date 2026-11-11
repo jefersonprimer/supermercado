@@ -56,7 +56,7 @@ export default function CategoryCarousel({
     <section className="py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-5">
-          <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
             {title}
           </h2>
           {subtitle && <p className="mt-1 text-sm text-gray-500">{subtitle}</p>}
@@ -82,7 +82,7 @@ export default function CategoryCarousel({
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <span className="text-center text-sm font-medium leading-snug text-gray-800 transition-colors group-hover:text-[#A01717]">
+                <span className="text-center text-sm font-medium leading-snug text-gray-800 transition-colors group-hover:text-brand-red-dark md:text-base">
                   {category.name}
                 </span>
               </Link>
@@ -95,7 +95,7 @@ export default function CategoryCarousel({
                 type="button"
                 onClick={() => scroll(-1)}
                 aria-label="Categorias anteriores"
-                className="absolute -left-3 top-[calc(50%-1.25rem)] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-600 shadow-md transition hover:border-[#A01717] hover:text-[#A01717] sm:flex lg:-left-5"
+                className="absolute -left-3 top-[calc(50%-1.25rem)] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-600 shadow-md transition hover:border-brand-red-dark hover:text-brand-red-dark sm:flex lg:-left-5"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -103,7 +103,7 @@ export default function CategoryCarousel({
                 type="button"
                 onClick={() => scroll(1)}
                 aria-label="Próximas categorias"
-                className="absolute -right-3 top-[calc(50%-1.25rem)] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-600 shadow-md transition hover:border-[#A01717] hover:text-[#A01717] sm:flex lg:-right-5"
+                className="absolute -right-3 top-[calc(50%-1.25rem)] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-600 shadow-md transition hover:border-brand-red-dark hover:text-brand-red-dark sm:flex lg:-right-5"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

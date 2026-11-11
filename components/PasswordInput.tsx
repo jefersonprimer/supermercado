@@ -34,7 +34,7 @@ export default function PasswordInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className={`w-full px-4 py-3.5 pr-11 text-base bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#A01717] focus:border-transparent transition sm:py-2.5 sm:text-sm ${className}`}
+        className={`w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 pr-11 text-base text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/20 ${className}`}
       />
       <button
         type="button"
@@ -42,7 +42,7 @@ export default function PasswordInput({
         aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
         aria-pressed={visible}
         tabIndex={-1}
-        className="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A01717] hover:text-[#C10000] transition-colors"
+        className="absolute inset-y-0 right-0 flex items-center pr-3 text-brand-red-dark transition-colors hover:text-brand-red"
       >
         {visible ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
       </button>

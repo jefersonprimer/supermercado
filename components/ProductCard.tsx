@@ -84,7 +84,7 @@ export default function ProductCard({
       className={
         theme === "dark"
           ? "group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 p-3 transition-colors hover:border-white/25"
-          : "group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 transition-colors hover:border-gray-300"
+          : "group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 transition-colors hover:border-brand-red-dark/25"
       }
     >
       <div className="relative">
@@ -107,10 +107,10 @@ export default function ProductCard({
             <span
               className={
                 isNewBadge
-                  ? "absolute left-2 top-2 rounded-br-xl rounded-tl-xl bg-[#A01717] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-white shadow-md"
+                  ? "absolute left-2 top-2 rounded-br-xl rounded-tl-xl bg-brand-red-dark px-2.5 py-1 text-xs font-black uppercase tracking-wide text-white shadow-md"
                   : theme === "dark"
                     ? "absolute right-2 top-2 rounded-full bg-yellow-400 px-2 py-1 text-[10px] font-black uppercase tracking-wide text-black shadow-sm"
-                    : "absolute right-2 top-2 rounded-full bg-red-500 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm"
+                    : "absolute right-2 top-2 rounded-full bg-brand-red px-2 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-sm"
               }
             >
               {badgeText}
@@ -127,7 +127,7 @@ export default function ProductCard({
               className={
                 theme === "dark"
                   ? "flex shrink-0 items-center justify-center rounded-full bg-yellow-400 p-2 text-black shadow-md transition hover:bg-yellow-300 active:scale-95 cursor-pointer"
-                  : "flex shrink-0 items-center justify-center rounded-full bg-[#A01717] p-2 text-white shadow-md transition hover:bg-[#7F1010] active:scale-95 cursor-pointer"
+                  : "flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand-red-dark p-2 text-white shadow-md transition hover:bg-brand-red active:scale-95"
               }
             >
               <ShoppingCartPlus size={24} />
@@ -137,7 +137,7 @@ export default function ProductCard({
               className={
                 theme === "dark"
                   ? "flex w-full items-center rounded-full border border-yellow-400/40 bg-zinc-800 p-1"
-                  : "flex w-full items-center rounded-full border border-[#A01717]/25 bg-white p-1"
+                  : "flex w-full items-center rounded-full border border-brand-red-dark/25 bg-white p-1"
               }
             >
               <button
@@ -147,14 +147,14 @@ export default function ProductCard({
                 className={
                   theme === "dark"
                     ? "flex flex-1 items-center justify-center rounded-full p-1 text-yellow-400 transition hover:bg-white/10"
-                    : "flex flex-1 items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100"
+                    : "flex flex-1 items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100"
                 }
               >
                 <Minus size={24} />
               </button>
               <span
                 aria-live="polite"
-                className={`min-w-5 flex-1 border-l border-r text-center text-sm font-medium ${theme === "dark" ? "border-white/15 text-[#363148]" : "border-gray-200 text-[#363148]"}`}
+                className={`min-w-5 flex-1 border-l border-r text-center text-base font-semibold ${theme === "dark" ? "border-white/15 text-white/80" : "border-gray-200 text-gray-800"}`}
               >
                 {quantity}
               </span>
@@ -165,7 +165,7 @@ export default function ProductCard({
                 className={
                   theme === "dark"
                     ? "flex flex-1 items-center justify-center rounded-full  border-white/15 p-1 text-yellow-400 transition hover:bg-white/10"
-                    : "flex flex-1 items-center justify-center rounded-full  border-gray-200 p-1 text-[#A01717] transition hover:bg-gray-100"
+                    : "flex flex-1 items-center justify-center rounded-full border-gray-200 p-1 text-brand-red-dark transition hover:bg-gray-100"
                 }
               >
                 <Plus size={24} />
@@ -178,7 +178,7 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col pt-3">
         <Link
           href={`/produto/${product.slug}`}
-          className={`mt-1 line-clamp-3 min-h-10 text-sm font-normal leading-snug transition-colors ${theme === "dark" ? "text-white/80 hover:text-yellow-400" : "text-gray-800 hover:text-blue-600"}`}
+          className={`mt-1 line-clamp-3 min-h-10 text-sm font-medium leading-snug transition-colors md:text-base ${theme === "dark" ? "text-white/80 hover:text-yellow-400" : "text-gray-800 hover:text-brand-red-dark"}`}
         >
           {product.name}
         </Link>
@@ -193,7 +193,7 @@ export default function ProductCard({
           )}
 
           <p
-            className={`text-lg leading-tight ${theme === "dark" ? "font-black text-white" : "font-bold text-gray-900"}`}
+            className={`text-xl leading-tight md:text-2xl ${theme === "dark" ? "font-black text-white" : "font-bold text-gray-900"}`}
           >
             {currencyFormatter.format(displayPrice)}
           </p>
@@ -208,7 +208,7 @@ export default function ProductCard({
 
           {requiresQuantity ? (
             <p
-              className={`text-xs font-semibold ${theme === "dark" ? "text-yellow-400/80" : "text-red-600"}`}
+              className={`text-sm font-semibold ${theme === "dark" ? "text-yellow-400/80" : "text-brand-red-dark"}`}
             >
               Promoção a partir de {minQuantity} un.
             </p>

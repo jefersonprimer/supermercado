@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import {
   User as UserIcon,
-  ShoppingBag,
   Search,
   LogOut,
   Shield,
@@ -15,11 +14,9 @@ import {
   Package,
   PackageCheck,
   ListChecks,
-  Plus,
   Tag,
   Menu,
   X,
-  ShoppingBasket,
   ShoppingCart,
 } from "lucide-react";
 import { useCallback, useEffect, useState, useRef } from "react";
@@ -133,6 +130,7 @@ const darkClassReplacements: Record<string, string> = {
   "text-gray-500": "text-white/50",
   "text-gray-400": "text-white/40",
   "text-gray-300": "text-white/30",
+  "text-black": "text-white",
   "text-red-600": "text-red-400",
   "hover:bg-gray-50": "hover:bg-white/10",
   "hover:bg-gray-100": "hover:bg-white/10",
@@ -446,7 +444,7 @@ export default function Header({
                     <X className="h-6 w-6" />
                   </button>
                 </div>
-                <nav className="flex-1 overflow-y-auto px-4 py-3 text-sm">
+                <nav className="ui-action flex-1 overflow-y-auto px-4 py-3">
                   <div className="space-y-1 border-b border-gray-100 pb-3">
                     <Link
                       href="/cupons"
@@ -474,7 +472,7 @@ export default function Header({
                   <button
                     type="button"
                     onClick={() => setMobileNavSection("departments")}
-                    className="flex w-full items-center justify-between border-b border-gray-100 px-3 py-3 text-left font-semibold text-gray-800 hover:bg-gray-50"
+                    className="ui-action flex w-full items-center justify-between border-b border-gray-100 px-3 py-3 text-left text-gray-800 hover:bg-gray-50"
                   >
                     Departamentos
                     <ChevronDown className="h-4 w-4 -rotate-90 text-gray-400" />
@@ -482,7 +480,7 @@ export default function Header({
                   <button
                     type="button"
                     onClick={() => setMobileNavSection("services")}
-                    className="flex w-full items-center justify-between border-b border-gray-100 px-3 py-3 text-left font-semibold text-gray-800 hover:bg-gray-50"
+                    className="ui-action flex w-full items-center justify-between border-b border-gray-100 px-3 py-3 text-left text-gray-800 hover:bg-gray-50"
                   >
                     Serviços de Saúde
                     <ChevronDown className="h-4 w-4 -rotate-90 text-gray-400" />
@@ -523,7 +521,7 @@ export default function Header({
                         <X className="h-5 w-5" />
                       </button>
                     </div>
-                    <nav className="flex-1 overflow-y-auto px-4 py-3 text-sm">
+                    <nav className="ui-action flex-1 overflow-y-auto px-4 py-3">
                       {mobileNavSection === "departments"
                         ? DEPARTMENTS.map((department) => (
                             <Link
@@ -588,7 +586,7 @@ export default function Header({
                 }}
                 placeholder="O que você procura hoje?"
                 autoComplete="off"
-                className="w-full pl-11 pr-10 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-full text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C10000] focus:bg-white focus:border-transparent transition duration-200"
+                className="w-full rounded-full border border-gray-200 bg-gray-50 py-2.5 pl-11 pr-10 text-sm text-gray-800 placeholder-gray-400 transition duration-200 focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red md:text-base"
               />
               {searchQuery && (
                 <button
@@ -677,7 +675,7 @@ export default function Header({
                     <Link
                       href={`/busca?q=${encodeURIComponent(searchQuery.trim())}`}
                       onClick={() => setSearchOpen(false)}
-                      className="block border-t border-gray-100 px-4 py-3 text-sm font-medium text-[#A01717] transition-colors hover:bg-gray-50"
+                      className="ui-action block border-t border-gray-100 px-4 py-3 font-normal text-brand-red-dark transition-colors hover:bg-gray-50 hover:underline"
                     >
                       Ver todos os resultados para “{searchQuery.trim()}”
                     </Link>
@@ -708,7 +706,7 @@ export default function Header({
                     }}
                     placeholder="O que você procura hoje?"
                     autoComplete="off"
-                    className="w-full rounded-full border border-gray-200 bg-gray-50 py-2.5 pl-11 pr-10 text-sm text-gray-800 placeholder-gray-400 transition duration-200 focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C10000]"
+                    className="w-full rounded-full border border-gray-200 bg-gray-50 py-2.5 pl-11 pr-10 text-sm text-gray-800 placeholder-gray-400 transition duration-200 focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red"
                   />
                   {searchQuery && (
                     <button
@@ -797,7 +795,7 @@ export default function Header({
                       setMobileSearchOpen(false);
                       setSearchOpen(false);
                     }}
-                    className="block border-t border-gray-100 px-5 py-4 text-sm font-medium text-[#A01717]"
+                    className="block border-t border-gray-100 px-5 py-4 text-sm font-medium text-brand-red-dark"
                   >
                     Ver todos os resultados para “{searchQuery.trim()}”
                   </Link>
@@ -817,17 +815,6 @@ export default function Header({
               <Search className="h-6 w-6" />
             </button>
 
-            {/* Botão exclusivo para Admin: Criar */}
-            {user?.role === "admin" && (
-              <Link
-                href="/admin"
-                className="flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition-all hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 sm:text-sm"
-              >
-                <Plus className="h-5 w-5 text-gray-400" />
-                <span>Criar</span>
-              </Link>
-            )}
-
             {/* Usuário */}
             {user ? (
               <div className="relative" ref={dropdownRef}>
@@ -836,7 +823,7 @@ export default function Header({
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   className="flex items-center gap-2.5 text-gray-700 hover:text-gray-900 transition-colors focus:outline-none group text-left"
                 >
-                  <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center font-bold text-sm border border-gray-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-red-100 bg-red-50 text-sm font-bold text-brand-red-dark">
                     {displayName ? (
                       displayName.charAt(0).toUpperCase()
                     ) : (
@@ -848,7 +835,7 @@ export default function Header({
                       Bem vindo
                     </span>
                     <div className="flex items-center gap-1">
-                      <span className="text-xs sm:text-sm font-semibold text-gray-900 group-hover:text-gray-900 truncate leading-tight">
+                      <span className="ui-action truncate text-gray-900 group-hover:text-brand-red-dark">
                         {displayName}
                       </span>
                       <ChevronDown className="h-3.5 w-3.5 text-gray-400 group-hover:text-gray-600 shrink-0" />
@@ -913,27 +900,27 @@ export default function Header({
                       <Link
                         href="/pedidos"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                        className="ui-action flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-gray-700 transition-colors hover:bg-gray-100"
                       >
-                        <PackageCheck className="h-5 w-5 text-gray-500" />
+                        <PackageCheck size={20} />
                         <span>Meus Pedidos</span>
                       </Link>
 
                       <Link
                         href="/lista"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                        className="ui-action flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-gray-700 transition-colors hover:bg-gray-100"
                       >
-                        <ListChecks className="h-5 w-5 text-gray-500" />
+                        <ListChecks size={20} />
                         <span>Minha lista</span>
                       </Link>
 
                       <Link
                         href="/cupons"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                        className="ui-action flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-gray-700 transition-colors hover:bg-gray-100"
                       >
-                        <Tag className="h-5 w-5 text-gray-500" />
+                        <Tag size={20} />
                         <span>Cupons de desconto</span>
                       </Link>
 
@@ -942,9 +929,9 @@ export default function Header({
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="group flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600"
+                        className="ui-action group flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600"
                       >
-                        <LogOut className="h-5 w-5 text-gray-400 transition-colors group-hover:text-red-500" />
+                        <LogOut size={20} />
                         <span>Sair da conta</span>
                       </button>
                     </div>
@@ -964,7 +951,7 @@ export default function Header({
                   <span className="text-xs text-gray-500 font-medium leading-none mb-1">
                     Bem vindo
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-gray-800 group-hover:text-gray-900 leading-tight">
+                  <span className="ui-action leading-tight text-gray-800 group-hover:text-brand-red-dark">
                     Entre ou Cadastre-se
                   </span>
                 </div>
@@ -977,7 +964,7 @@ export default function Header({
               onClick={() => setCartOpen(true)}
               aria-label="Abrir sacola de compras"
               aria-expanded={cartOpen}
-              className="relative p-2.5 rounded-full text-black hover:text-[#C10000] transition-colors cursor-pointer"
+              className="relative cursor-pointer rounded-full p-2.5 text-gray-800 transition-colors hover:bg-red-50 hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/30"
             >
               <ShoppingCart size={28} />
               {cartItemCount > 0 && (

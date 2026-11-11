@@ -42,10 +42,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center px-0 py-4 bg-white sm:px-6 sm:py-12 lg:px-8">
+    <div className="flex flex-1 items-center justify-center bg-white px-0 py-4 sm:px-6 sm:py-12 lg:px-8">
       <div className="max-w-md w-full min-h-[70svh] flex flex-col justify-center space-y-6 bg-white px-6 py-8 border-gray-100 sm:min-h-0 sm:space-y-8 sm:rounded-2xl sm:shadow-sm sm:border sm:p-10">
         <div className="flex flex-col items-center text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h2 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
             Acesse sua conta
           </h2>
         </div>
@@ -75,24 +75,18 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seuemail@exemplo.com"
-              className="w-full px-4 py-3.5 text-base bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#A01717] focus:border-transparent transition sm:py-2.5 sm:text-sm"
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-base text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/20"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="mb-1.5">
               <label
                 htmlFor="password"
                 className="block text-xs font-semibold text-gray-700 uppercase tracking-wider"
               >
                 Senha
               </label>
-              <Link
-                href="/recuperar-senha"
-                className="text-xs font-medium text-[#A01717] hover:text-[#C10000] transition-colors"
-              >
-                Esqueceu a senha?
-              </Link>
             </div>
             <PasswordInput
               id="password"
@@ -102,12 +96,20 @@ export default function LoginPage() {
               placeholder="••••••••"
               autoComplete="current-password"
             />
+            <div className="mt-2 text-right">
+              <Link
+                href="/recuperar-senha"
+                className="text-xs font-medium text-brand-red-dark transition-colors hover:text-brand-red"
+              >
+                Esqueceu a senha?
+              </Link>
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-base font-medium text-white bg-[#A01717] hover:bg-[#C10000] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#A01717] transition disabled:opacity-70 disabled:cursor-not-allowed shadow-sm sm:py-3 sm:text-sm"
+            className="ui-action flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-red-dark px-4 py-4 text-white shadow-sm transition hover:bg-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? (
               <>
@@ -126,7 +128,7 @@ export default function LoginPage() {
             Ainda não tem conta?{" "}
             <Link
               href="/signup"
-              className="font-medium text-[#A01717] hover:text-[#C10000] hover:underline transition-colors"
+              className="font-medium text-brand-red-dark transition-colors hover:text-brand-red hover:underline"
             >
               Cadastre-se agora
             </Link>

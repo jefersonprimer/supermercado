@@ -33,33 +33,31 @@ export default function ProductFormModal({
 
   const [name, setName] = useState(product?.name ?? "");
   const [department, setDepartment] = useState(
-    product?.department ?? DEPARTMENT_NAMES[0]
+    product?.department ?? DEPARTMENT_NAMES[0],
   );
   const [category, setCategory] = useState(product?.category ?? "");
   const [subcategory, setSubcategory] = useState(product?.subcategory ?? "");
   const [brand, setBrand] = useState(product?.brand ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
-  const [stock, setStock] = useState(
-    product ? String(product.stock) : "100"
-  );
+  const [stock, setStock] = useState(product ? String(product.stock) : "100");
   const [isFeatured, setIsFeatured] = useState(product?.is_featured ?? false);
   const [isNew, setIsNew] = useState(product?.is_new ?? false);
 
   const [price, setPrice] = useState(
-    product ? String(product.price).replace(".", ",") : ""
+    product ? String(product.price).replace(".", ",") : "",
   );
   const [originalPrice, setOriginalPrice] = useState(
     product?.original_price != null
       ? String(product.original_price).replace(".", ",")
-      : ""
+      : "",
   );
   const [installmentPrice, setInstallmentPrice] = useState(
     product?.installment_price != null
       ? String(product.installment_price).replace(".", ",")
-      : ""
+      : "",
   );
   const [installments, setInstallments] = useState(
-    product ? String(product.installments ?? 3) : "3"
+    product ? String(product.installments ?? 3) : "3",
   );
 
   const [images, setImages] = useState<string[]>(product?.images ?? []);
@@ -67,7 +65,7 @@ export default function ProductFormModal({
   const [uploadingImage, setUploadingImage] = useState(false);
 
   const [options, setOptions] = useState<ProductVariation[]>(
-    product?.options ?? []
+    product?.options ?? [],
   );
   const [variationName, setVariationName] = useState("");
   const [variationPrice, setVariationPrice] = useState("");
@@ -75,23 +73,19 @@ export default function ProductFormModal({
   const [ean, setEan] = useState(specifications.ean ?? "");
   const [sku, setSku] = useState(specifications.sku ?? "");
   const [categoriaProdutos, setCategoriaProdutos] = useState(
-    specifications.categoria_produtos ?? ""
+    specifications.categoria_produtos ?? "",
   );
   const [genero, setGenero] = useState(specifications.genero ?? "Unissex");
   const [tipoProduto, setTipoProduto] = useState(
-    specifications.tipo_produto ?? ""
+    specifications.tipo_produto ?? "",
   );
   const [tipoEmbalagem, setTipoEmbalagem] = useState(
-    specifications.tipo_embalagem ?? ""
+    specifications.tipo_embalagem ?? "",
   );
-  const [fabricante, setFabricante] = useState(
-    specifications.fabricante ?? ""
-  );
-  const [composicao, setComposicao] = useState(
-    specifications.composicao ?? ""
-  );
+  const [fabricante, setFabricante] = useState(specifications.fabricante ?? "");
+  const [composicao, setComposicao] = useState(specifications.composicao ?? "");
   const [indicacoesUso, setIndicacoesUso] = useState(
-    specifications.indicacoes_uso ?? ""
+    specifications.indicacoes_uso ?? "",
   );
   const [linha, setLinha] = useState(specifications.linha ?? "");
   const [modoUso, setModoUso] = useState(specifications.modo_uso ?? "");
@@ -134,7 +128,15 @@ export default function ProductFormModal({
 
   const handleUploadImage = async (file?: File) => {
     if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(file.type)) {
+    if (
+      ![
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "image/avif",
+      ].includes(file.type)
+    ) {
       setFeedback("Envie uma imagem JPG, PNG, WebP, GIF ou AVIF.");
       return;
     }
@@ -146,12 +148,17 @@ export default function ProductFormModal({
     setFeedback(null);
     setUploadingImage(true);
     try {
-      const signatureResponse = await fetch("/api/uploads/cloudinary-signature", {
-        method: "POST",
-      });
+      const signatureResponse = await fetch(
+        "/api/uploads/cloudinary-signature",
+        {
+          method: "POST",
+        },
+      );
       const signatureData = await signatureResponse.json();
       if (!signatureResponse.ok) {
-        throw new Error(signatureData.error || "Não foi possível iniciar o envio.");
+        throw new Error(
+          signatureData.error || "Não foi possível iniciar o envio.",
+        );
       }
 
       const formData = new FormData();
@@ -167,12 +174,16 @@ export default function ProductFormModal({
       );
       const uploadData = await uploadResponse.json();
       if (!uploadResponse.ok || !uploadData.secure_url) {
-        throw new Error(uploadData.error?.message || "O Cloudinary não aceitou a imagem.");
+        throw new Error(
+          uploadData.error?.message || "O Cloudinary não aceitou a imagem.",
+        );
       }
 
       setImages((current) => [...current, uploadData.secure_url]);
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Erro ao enviar imagem.");
+      setFeedback(
+        error instanceof Error ? error.message : "Erro ao enviar imagem.",
+      );
     } finally {
       setUploadingImage(false);
     }
@@ -250,7 +261,7 @@ export default function ProductFormModal({
           method: product ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-        }
+        },
       );
 
       const data = await response.json();
@@ -263,7 +274,7 @@ export default function ProductFormModal({
       onClose();
     } catch (error) {
       setFeedback(
-        error instanceof Error ? error.message : "Erro ao salvar produto."
+        error instanceof Error ? error.message : "Erro ao salvar produto.",
       );
     } finally {
       setSubmitting(false);
@@ -281,18 +292,13 @@ export default function ProductFormModal({
         aria-modal="true"
         aria-label={isEditing ? "Editar produto" : "Novo produto"}
         onMouseDown={(event) => event.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl [&_input:focus]:border-brand-red [&_input:focus]:ring-2 [&_input:focus]:ring-brand-red/20 [&_select:focus]:border-brand-red [&_select:focus]:ring-2 [&_select:focus]:ring-brand-red/20 [&_textarea:focus]:border-brand-red [&_textarea:focus]:ring-2 [&_textarea:focus]:ring-brand-red/20"
       >
         <div className="flex items-center justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-base font-bold text-gray-900">
+            <h2 className="text-xl font-medium text-gray-900">
               {isEditing ? "Editar produto" : "Novo produto"}
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
-              {isEditing
-                ? "Atualize as informações do produto."
-                : "Preencha as informações para cadastrar um produto."}
-            </p>
           </div>
           <button
             type="button"
@@ -300,14 +306,11 @@ export default function ProductFormModal({
             aria-label="Fechar"
             className="rounded-full p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
           >
-            <X className="h-4 w-4" />
+            <X size={24} />
           </button>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="flex min-h-0 flex-1 flex-col"
-        >
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
             {feedback && (
               <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -317,7 +320,7 @@ export default function ProductFormModal({
 
             <div className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-700">
+                <label className="mb-1 block text-sm font-semibold uppercase tracking-wide text-gray-700">
                   Nome do Produto *
                 </label>
                 <input
@@ -326,7 +329,7 @@ export default function ProductFormModal({
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Nome completo do produto ou medicamento"
-                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
+                  className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/20 md:text-base"
                 />
               </div>
 
@@ -412,8 +415,12 @@ export default function ProductFormModal({
                 Imagens do Produto
               </label>
               <div className="flex flex-wrap items-center gap-3">
-                <label className={`cursor-pointer rounded-lg bg-[#279236] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#207c2e] ${uploadingImage ? "pointer-events-none opacity-60" : ""}`}>
-                  {uploadingImage ? "Enviando imagem..." : "Enviar do computador"}
+                <label
+                  className={`ui-action cursor-pointer rounded-lg bg-brand-red-dark px-3.5 py-2 text-white transition hover:bg-brand-red ${uploadingImage ? "pointer-events-none opacity-60" : ""}`}
+                >
+                  {uploadingImage
+                    ? "Enviando imagem..."
+                    : "Enviar do computador"}
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
@@ -425,7 +432,9 @@ export default function ProductFormModal({
                     }}
                   />
                 </label>
-                <span className="text-xs text-gray-500">JPG, PNG, WebP, GIF ou AVIF · até 10 MB</span>
+                <span className="text-xs text-gray-500">
+                  JPG, PNG, WebP, GIF ou AVIF · até 10 MB
+                </span>
               </div>
               <div className="flex gap-2">
                 <input
@@ -438,7 +447,7 @@ export default function ProductFormModal({
                 <button
                   type="button"
                   onClick={handleAddImage}
-                  className="rounded-lg bg-gray-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-black"
+                  className="ui-action rounded-lg bg-gray-800 px-3.5 py-2 text-white transition hover:bg-gray-900"
                 >
                   Adicionar
                 </button>
@@ -565,7 +574,7 @@ export default function ProductFormModal({
                   <button
                     type="button"
                     onClick={handleAddVariation}
-                    className="rounded-lg bg-gray-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-black"
+                    className="ui-action rounded-lg bg-gray-800 px-3 py-2 text-white transition hover:bg-gray-900"
                   >
                     +
                   </button>
@@ -610,7 +619,9 @@ export default function ProductFormModal({
                     type="text"
                     inputMode="decimal"
                     value={quantidadeConteudo}
-                    onChange={(event) => setQuantidadeConteudo(event.target.value)}
+                    onChange={(event) =>
+                      setQuantidadeConteudo(event.target.value)
+                    }
                     placeholder="Ex: 140, 500 ou 1"
                     className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 transition focus:border-transparent focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#279236]"
                   />
@@ -824,14 +835,14 @@ export default function ProductFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="ui-action rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition hover:bg-gray-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-[#279236] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1f7a2b] disabled:opacity-70"
+              className="ui-action rounded-lg bg-brand-red-dark px-5 py-2 text-white transition hover:bg-brand-red disabled:opacity-70"
             >
               {submitting
                 ? "Salvando..."
@@ -843,6 +854,6 @@ export default function ProductFormModal({
         </form>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

@@ -74,7 +74,10 @@ function applySubHeaderTheme(node: ReactNode): ReactNode {
   });
 }
 
-function createThemedPortal(children: ReactNode, theme: SubHeaderProps["theme"]) {
+function createThemedPortal(
+  children: ReactNode,
+  theme: SubHeaderProps["theme"],
+) {
   const content = theme === "dark" ? applySubHeaderTheme(children) : children;
   return createPortal(content, document.body);
 }
@@ -132,9 +135,13 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [departmentModalOpen, setDepartmentModalOpen] = useState(false);
-  const [catalogDepartments, setCatalogDepartments] = useState<CatalogDepartment[]>([]);
+  const [departmentModalTop, setDepartmentModalTop] = useState(0);
+  const [catalogDepartments, setCatalogDepartments] = useState<
+    CatalogDepartment[]
+  >([]);
   const [activeDepartment, setActiveDepartment] = useState("");
 
+  const subHeaderRef = useRef<HTMLElement>(null);
   const cepDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -148,7 +155,9 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
         setCatalogDepartments(departments);
         setActiveDepartment((current) => current || departments[0]?.name || "");
       })
-      .catch((error) => console.error("Erro ao carregar departamentos:", error));
+      .catch((error) =>
+        console.error("Erro ao carregar departamentos:", error),
+      );
 
     return () => {
       active = false;
@@ -306,10 +315,15 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
   };
 
   const activeCategories =
-    catalogDepartments.find((department) => department.name === activeDepartment)?.categories ?? [];
+    catalogDepartments.find(
+      (department) => department.name === activeDepartment,
+    )?.categories ?? [];
 
   const content = (
-    <nav className={`w-full border-b text-sm relative z-40 ${theme === "dark" ? "bg-zinc-900 border-white/10" : "bg-white border-gray-200"}`}>
+    <nav
+      ref={subHeaderRef}
+      className={`ui-action relative z-40 w-full border-b ${theme === "dark" ? "bg-zinc-900 border-white/10" : "bg-white border-gray-200"}`}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-[52px] min-w-0 items-center justify-between gap-3 py-2 sm:gap-6">
           {/* Esquerda: Insira seu CEP com Dropdown logo abaixo */}
@@ -318,19 +332,17 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
               type="button"
               onClick={() => setCepModalOpen((prev) => !prev)}
               aria-expanded={cepModalOpen}
-              className={theme === "dark"
-                ? "flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-xs text-white/60 transition-colors hover:border-white/15 hover:bg-white/8 hover:text-white/90 sm:text-sm"
-                : "flex items-center gap-1.5 text-xs sm:text-sm text-gray-700 hover:text-gray-900 transition-colors py-1.5 px-2.5 rounded-full hover:bg-gray-50 border border-transparent hover:border-gray-200"}
+              className={
+                theme === "dark"
+                  ? "ui-action flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-white/60 transition-colors hover:border-white/15 hover:bg-white/8 hover:text-white/90"
+                  : "ui-action group flex items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-gray-700 transition-colors hover:border-brand-red-dark hover:bg-brand-red-dark hover:text-white"
+              }
             >
-              <MapPin className="h-4 w-4 text-[#A01717] shrink-0" />
+              <MapPin size={20} />
               <span className="font-medium whitespace-nowrap">
                 {currentCep ? `CEP: ${currentCep}` : "Insira o seu CEP"}
               </span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 text-gray-400 transition-transform duration-200 ${
-                  cepModalOpen ? "rotate-180 text-gray-600" : ""
-                }`}
-              />
+              <ChevronDown size={20} />
             </button>
 
             {/* Modal / Popover logo abaixo de onde foi chamado */}
@@ -338,20 +350,32 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
               <div
                 role="dialog"
                 aria-label="Informe seu Cep"
-                className={theme === "dark"
-                  ? "absolute left-0 top-full z-50 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-white/15 bg-zinc-900 p-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 sm:w-96"
-                  : "absolute left-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 p-5 z-50 animate-in fade-in zoom-in-95 duration-150"}
+                className={
+                  theme === "dark"
+                    ? "absolute left-0 top-full z-50 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-white/15 bg-zinc-900 p-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 sm:w-96"
+                    : "absolute left-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 p-5 z-50 animate-in fade-in zoom-in-95 duration-150"
+                }
               >
                 {/* Seta discreta apontando para o botão */}
-                <div className={theme === "dark" ? "absolute -top-1.5 left-7 h-3 w-3 rotate-45 border-l border-t border-white/15 bg-zinc-900" : "absolute -top-1.5 left-7 w-3 h-3 bg-white border-t border-l border-gray-200 rotate-45"} />
+                <div
+                  className={
+                    theme === "dark"
+                      ? "absolute -top-1.5 left-7 h-3 w-3 rotate-45 border-l border-t border-white/15 bg-zinc-900"
+                      : "absolute -top-1.5 left-7 w-3 h-3 bg-white border-t border-l border-gray-200 rotate-45"
+                  }
+                />
 
                 {/* Cabeçalho */}
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className={`text-base font-bold leading-snug ${theme === "dark" ? "text-white" : "text-gray-900"}`}>
+                    <h3
+                      className={`text-base font-medium leading-snug ${theme === "dark" ? "text-white" : "text-gray-900"}`}
+                    >
                       Informe seu {theme === "dark" ? "CEP" : "Cep"}
                     </h3>
-                    <p className={`mt-1 text-xs leading-relaxed ${theme === "dark" ? "text-white/40" : "text-gray-500"}`}>
+                    <p
+                      className={`mt-1 text-sm leading-relaxed ${theme === "dark" ? "text-white/40" : "text-gray-500"}`}
+                    >
                       {theme === "dark"
                         ? "Estoque e tempo de entrega podem variar por região."
                         : "Estoque e tempo de entrega podem variar de acordo com a região."}
@@ -360,25 +384,26 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                   <button
                     type="button"
                     onClick={() => setCepModalOpen(false)}
-                    className={theme === "dark" ? "-mr-1 -mt-1 rounded-full p-1 text-white/30 transition-colors hover:bg-white/10 hover:text-white/70" : "p-1 -mr-1 -mt-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"}
+                    className={
+                      theme === "dark"
+                        ? "-mr-1 -mt-1 rounded-full p-1 text-white/30 transition-colors hover:bg-white/10 hover:text-white/70"
+                        : "p-1 -mr-1 -mt-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                    }
                     aria-label="Fechar"
                   >
-                    <X className="h-4 w-4" />
+                    <X size={24} />
                   </button>
                 </div>
 
                 {/* Corpo: Adicione seu CEP */}
                 <div className="mt-4">
-                  <label
-                    htmlFor="cep-input"
-                    className={`mb-1.5 block text-xs font-semibold ${theme === "dark" ? "text-white/70" : "text-gray-800"}`}
-                  >
-                    Adicione seu CEP
-                  </label>
-
                   <form onSubmit={handleSaveCep} className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className={theme === "dark" ? "flex-1" : "relative flex-1"}>
+                      <div
+                        className={
+                          theme === "dark" ? "flex-1" : "relative flex-1"
+                        }
+                      >
                         <input
                           id={theme === "dark" ? "bw-cep-input" : "cep-input"}
                           type="text"
@@ -387,9 +412,11 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                           value={cepInput}
                           onChange={handleCepChange}
                           placeholder={theme === "dark" ? "00000-000" : "CEP"}
-                          className={theme === "dark"
-                            ? "w-full rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 text-sm text-white placeholder-white/25 transition focus:border-yellow-400/40 focus:outline-none focus:ring-2 focus:ring-yellow-400/50"
-                            : "w-full px-3.5 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C10000] focus:border-transparent transition-all"}
+                          className={
+                            theme === "dark"
+                              ? "w-full rounded-lg border border-white/15 bg-white/8 px-4 py-2.5 text-sm text-white placeholder-white/25 transition focus:border-yellow-400/40 focus:outline-none focus:ring-2 focus:ring-yellow-400/50"
+                              : "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-400 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-red"
+                          }
                           autoFocus
                         />
                         {cepInput && theme === "light" && (
@@ -399,7 +426,7 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                             className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 rounded-full"
                             aria-label="Limpar campo"
                           >
-                            <X className="h-3.5 w-3.5" />
+                            <X size={20} />
                           </button>
                         )}
                       </div>
@@ -407,16 +434,20 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                       <button
                         type="submit"
                         disabled={cepInput.replace(/\D/g, "").length !== 8}
-                        className={theme === "dark"
-                          ? "shrink-0 rounded-xl bg-yellow-400 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-yellow-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-                        : "px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#A01717] hover:bg-[#C10000] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed rounded-lg transition-colors shrink-0 shadow-sm"}
+                        className={
+                          theme === "dark"
+                            ? "ui-action shrink-0 rounded-lg bg-yellow-400 px-4 py-2.5 text-black transition hover:bg-yellow-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                            : "ui-action shrink-0 rounded-lg bg-brand-red-dark px-4 py-2 text-white shadow-sm transition-colors hover:bg-brand-red disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+                        }
                       >
                         {theme === "dark" ? "OK" : "Inserir"}
                       </button>
                     </div>
 
                     {errorMessage && (
-                      <p className={`font-medium ${theme === "dark" ? "text-xs text-red-400" : "text-[11px] text-red-600"}`}>
+                      <p
+                        className={`font-medium ${theme === "dark" ? "text-xs text-red-400" : "text-[11px] text-red-600"}`}
+                      >
                         {errorMessage}
                       </p>
                     )}
@@ -426,12 +457,14 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                       type="button"
                       onClick={handleUseLocation}
                       disabled={isLocating}
-                      className={theme === "dark"
-                        ? "flex items-center gap-2 text-xs font-medium text-yellow-400 transition-colors hover:text-yellow-300 disabled:opacity-50"
-                        : "w-full flex items-center justify-center gap-2 py-2 px-3 border border-gray-200 hover:border-[#C10000]/40 bg-gray-50/60 hover:bg-[#A01717]/5 rounded-full text-xs sm:text-sm font-medium text-[#A01717] transition-colors disabled:opacity-60 disabled:cursor-not-allowed group"}
+                      className={
+                        theme === "dark"
+                          ? "ui-action flex items-center gap-2 text-yellow-400 transition-colors hover:text-yellow-300 disabled:opacity-50"
+                          : "ui-action group flex w-full items-center justify-center gap-2 rounded-full border border-gray-200 bg-gray-50/60 px-3 py-2 text-brand-red-dark transition-colors hover:border-brand-red/40 hover:bg-brand-red-dark/5 disabled:cursor-not-allowed disabled:opacity-60"
+                      }
                     >
                       <Navigation
-                        className={`shrink-0 transition-transform ${theme === "dark" ? "h-3.5 w-3.5" : "h-4 w-4 group-hover:scale-110"} ${theme === "dark" ? "text-[#C10000]" : "text-[#A01717]"} ${isLocating ? "animate-spin" : ""}`}
+                        className={`shrink-0 transition-transform ${theme === "dark" ? "h-3.5 w-3.5" : "h-4 w-4 group-hover:scale-110"} ${theme === "dark" ? "text-brand-red" : "text-brand-red-dark"} ${isLocating ? "animate-spin" : ""}`}
                       />
                       <span>
                         {isLocating
@@ -444,67 +477,88 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                   </form>
 
                   {/* Rodapé informativo */}
-                  {theme === "light" && <div className="mt-4 pt-3 border-t border-gray-100">
-                    <p className="text-[11px] text-gray-400 text-center leading-normal">
-                      Confirme o endereço na finalização da compra.
-                    </p>
-                  </div>}
+                  {theme === "light" && (
+                    <div className="mt-4 pt-3 border-t border-gray-100">
+                      <p className="text-xs text-gray-400 text-center leading-normal">
+                        Confirme o endereço na finalização da compra.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
           </div>
 
           {/* Separador vertical */}
-          <div className={`hidden h-4 w-px shrink-0 sm:block ${theme === "dark" ? "bg-white/10" : "bg-gray-200"}`} />
+          <div
+            className={`hidden h-4 w-px shrink-0 sm:block ${theme === "dark" ? "bg-white/10" : "bg-gray-200"}`}
+          />
 
           {/* Meio: Departamentos e Links de Navegação (sem ícones exceto Menu de hambúrguer) */}
-          <div className={`hidden sm:flex min-w-0 flex-1 overflow-x-auto ${theme === "dark" ? "items-center gap-2 scrollbar-hide justify-center py-1 sm:justify-start text-sm font-medium" : "items-center gap-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-1 text-xs sm:text-sm font-medium text-gray-700"}`}>
+          <div
+            className={`ui-action hidden min-w-0 flex-1 overflow-x-auto sm:flex ${theme === "dark" ? "items-center justify-center gap-2 py-1 font-medium scrollbar-hide sm:justify-start" : "items-center gap-1.5 py-1 font-medium text-gray-700 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"}`}
+          >
             {/* Botão Departamentos - somente o ícone de hambúrguer */}
             <button
               type="button"
-              onClick={() => setDepartmentModalOpen(true)}
+              onClick={() => {
+                setDepartmentModalTop(
+                  subHeaderRef.current?.getBoundingClientRect().bottom ?? 0,
+                );
+                setDepartmentModalOpen(true);
+              }}
               aria-haspopup="dialog"
               aria-expanded={departmentModalOpen}
-              className={theme === "dark"
-                ? "flex shrink-0 items-center gap-1.5 rounded-full border border-transparent px-4 py-2 font-semibold text-white/70 transition-colors hover:border-white/15 hover:bg-white/8 hover:text-white/90"
-                : "flex items-center gap-1.5 py-2 px-4 rounded-full hover:text-[#C10000] hover:bg-neutral-100 transition-colors font-semibold text-gray-900 shrink-0"}
+              className={
+                theme === "dark"
+                  ? "flex shrink-0 items-center gap-1.5 rounded-full border border-transparent px-4 py-2 font-medium text-white/70 transition-colors hover:border-white/15 hover:bg-white/8 hover:text-white/90"
+                  : "ui-action flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-red-dark px-4 py-2 font-semibold text-white transition-colors hover:bg-brand-red"
+              }
             >
-              <Menu className={`h-4 w-4 shrink-0 ${theme === "dark" ? "text-white/60" : "text-gray-700"}`} />
+              <Menu size={20} />
               <span>Departamentos</span>
             </button>
 
             <Link
               href="/ofertas"
-              className={theme === "dark"
-                ? "shrink-0 rounded-full px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
-                : "hover:text-[#C10000] hover:bg-neutral-100 rounded-full transition-colors whitespace-nowrap py-2 px-3 shrink-0"}
+              className={
+                theme === "dark"
+                  ? "shrink-0 rounded-full px-3 py-2 font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
+                  : "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-brand-red-dark hover:text-white"
+              }
             >
               Ofertas
             </Link>
 
             <Link
               href="/cupons"
-              className={theme === "dark"
-                ? "shrink-0 rounded-full px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
-                : "hover:text-[#C10000] hover:bg-neutral-100 rounded-full transition-colors whitespace-nowrap py-2 px-3 shrink-0"}
+              className={
+                theme === "dark"
+                  ? "shrink-0 rounded-full px-3 py-2 font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
+                  : "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-brand-red-dark hover:text-white"
+              }
             >
               Cupons
             </Link>
 
             <Link
               href="/black-week"
-              className={theme === "dark"
-                ? "shrink-0 rounded-full px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
-                : "shrink-0 whitespace-nowrap rounded-full px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-[#C10000]"}
+              className={
+                theme === "dark"
+                  ? "shrink-0 rounded-full px-3 py-2 font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
+                  : "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-brand-red-dark hover:text-white"
+              }
             >
               Black Week
             </Link>
 
             <Link
               href="/primeira-compra"
-              className={theme === "dark"
-                ? "shrink-0 rounded-full px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
-                : "shrink-0 whitespace-nowrap rounded-full px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-[#C10000]"}
+              className={
+                theme === "dark"
+                  ? "shrink-0 rounded-full px-3 py-2 font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
+                  : "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-brand-red-dark hover:text-white"
+              }
             >
               Primeira Compra? Ganhe CUPOM!
             </Link>
@@ -513,9 +567,11 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
               <Link
                 key={department.name}
                 href={`/departamento/${slugify(department.name)}`}
-                className={theme === "dark"
-                  ? "shrink-0 rounded-full px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
-                  : "shrink-0 whitespace-nowrap rounded-full px-3 py-2 transition-colors hover:bg-neutral-100 hover:text-[#C10000]"}
+                className={
+                  theme === "dark"
+                    ? "shrink-0 rounded-full px-3 py-2 font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white/90"
+                    : "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 transition-colors hover:bg-brand-red-dark hover:text-white"
+                }
               >
                 {department.name}
               </Link>
@@ -528,7 +584,8 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
       {departmentModalOpen &&
         createThemedPortal(
           <div
-            className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-32 sm:pt-36"
+            className="fixed inset-x-0 bottom-0 z-[70] flex items-start justify-center px-4"
+            style={{ top: departmentModalTop }}
             role="presentation"
             onMouseDown={() => setDepartmentModalOpen(false)}
           >
@@ -554,9 +611,9 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                           onFocus={() => setActiveDepartment(department.name)}
                           onClick={() => setDepartmentModalOpen(false)}
                           aria-current={isActive ? "true" : undefined}
-                          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-sm font-medium transition-colors ${
+                          className={`ui-action flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left font-semibold transition-colors ${
                             isActive
-                              ? "bg-[#A01717]/10 text-[#A01717]"
+                              ? "bg-brand-red-dark/10 text-brand-red-dark"
                               : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"
                           }`}
                         >
@@ -564,7 +621,7 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                           <ChevronRight
                             className={`h-4 w-4 shrink-0 transition-transform ${
                               isActive
-                                ? "text-[#A01717] translate-x-0.5"
+                                ? "translate-x-0.5 text-brand-red-dark"
                                 : "text-gray-300"
                             }`}
                           />
@@ -582,19 +639,19 @@ export default function SubHeader({ theme = "light" }: SubHeaderProps) {
                         <Link
                           href={`/departamento/${slugify(activeDepartment)}/${slugify(category.name)}`}
                           onClick={() => setDepartmentModalOpen(false)}
-                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+                          className="ui-action flex items-center justify-between gap-2 rounded-lg px-3 py-2 font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
                         >
                           <span>{category.name}</span>
                           <ChevronRight className="h-3.5 w-3.5 text-gray-300 shrink-0" />
                         </Link>
                         {category.subcategories.length > 0 && (
-                          <ul className="mb-1 ml-3 border-l border-gray-100 pl-2">
+                          <ul className="mb-1">
                             {category.subcategories.map((subcategory) => (
                               <li key={subcategory}>
                                 <Link
                                   href={`/departamento/${slugify(activeDepartment)}/${slugify(category.name)}/${slugify(subcategory)}`}
                                   onClick={() => setDepartmentModalOpen(false)}
-                                  className="block rounded-md px-2 py-1.5 text-xs text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900"
+                                  className="ui-action block rounded-lg px-3 py-2 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900"
                                 >
                                   {subcategory}
                                 </Link>

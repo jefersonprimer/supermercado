@@ -30,7 +30,6 @@ import { getUnitPriceLabel } from "@/lib/product-unit-pricing";
 import { categoryPath, departmentPath, slugify } from "@/lib/catalog";
 import type { Coupon } from "@/types/coupon";
 import type { Product } from "@/types/product";
-import SubHeader from "@/components/SubHeader";
 import ProductDetailSkeleton from "./ProductDetailSkeleton";
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
@@ -335,7 +334,7 @@ export default function ProductDetail({
       <main className="flex-1 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-20 text-center sm:px-6 lg:px-8">
           <Package className="h-12 w-12 text-gray-300" aria-hidden="true" />
-          <h1 className="mt-4 text-xl font-bold text-gray-900">
+          <h1 className="mt-4 text-2xl font-bold text-gray-900 md:text-3xl">
             Produto não encontrado
           </h1>
           <p className="mt-1 text-sm text-gray-500">
@@ -343,7 +342,7 @@ export default function ProductDetail({
           </p>
           <Link
             href="/"
-            className="mt-6 rounded-full bg-[#A01717] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C10000]"
+            className="ui-action mt-6 rounded-full bg-brand-red-dark px-5 py-2.5 text-white transition hover:bg-brand-red"
           >
             Voltar para a home
           </Link>
@@ -411,21 +410,20 @@ export default function ProductDetail({
 
   return (
     <main className="flex-1 bg-white">
-      <SubHeader />
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <nav className="hidden lg:flex mb-6 items-center gap-1.5 text-xs text-gray-500">
+        <nav className="mb-6 hidden items-center gap-1.5 text-xs text-gray-500 lg:flex">
           <Link
             href="/"
-            className="flex items-center gap-1 hover:text-[#A01717] hover:underline"
+            className="transition-colors hover:text-brand-red-dark hover:underline"
           >
-            Página Inicial
+            Início
           </Link>
           {product.department && (
             <>
               <ChevronRight className="h-3.5 w-3.5 text-gray-300" />
               <Link
                 href={departmentPath(product.department)}
-                className="truncate transition-colors hover:text-[#A01717] hover:underline"
+                className="truncate transition-colors hover:text-brand-red-dark hover:underline"
               >
                 {product.department}
               </Link>
@@ -436,7 +434,7 @@ export default function ProductDetail({
               <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-300" />
               <Link
                 href={categoryPath(product.department, product.category)}
-                className="truncate transition-colors hover:text-[#A01717] hover:underline"
+                className="truncate transition-colors hover:text-brand-red-dark hover:underline"
               >
                 {product.category}
               </Link>
@@ -447,7 +445,7 @@ export default function ProductDetail({
               <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-300" />
               <Link
                 href={`${categoryPath(product.department, product.category)}/${slugify(product.subcategory)}`}
-                className="truncate transition-colors hover:text-[#A01717] hover:underline"
+                className="truncate transition-colors hover:text-brand-red-dark hover:underline"
               >
                 {product.subcategory}
               </Link>
@@ -496,7 +494,7 @@ export default function ProductDetail({
                   <button
                     type="button"
                     onClick={() => setZoomOpen(true)}
-                    className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-[#A01717] hover:text-[#A01717]"
+                    className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-brand-red-dark hover:text-brand-red-dark"
                     aria-label="Ampliar imagem do produto"
                     title="Ampliar imagem"
                   >
@@ -513,7 +511,7 @@ export default function ProductDetail({
                             (current - 1 + images.length) % images.length,
                         )
                       }
-                      className="absolute left-3 top-1/2 hidden sm:inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-[#A01717] hover:text-[#A01717]"
+                      className="absolute left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-brand-red-dark hover:text-brand-red-dark sm:inline-flex"
                       aria-label="Imagem anterior"
                     >
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -525,7 +523,7 @@ export default function ProductDetail({
                           (current) => (current + 1) % images.length,
                         )
                       }
-                      className="absolute right-3 top-1/2 hidden sm:inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-[#A01717] hover:text-[#A01717]"
+                      className="absolute right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-gray-700 shadow-sm transition hover:border-brand-red-dark hover:text-brand-red-dark sm:inline-flex"
                       aria-label="Próxima imagem"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -543,7 +541,7 @@ export default function ProductDetail({
                       onClick={() => setActiveImage(index)}
                       className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1.5 transition ${
                         index === activeImage
-                          ? "border-[#A01717] ring-1 ring-[#A01717]"
+                          ? "border-brand-red-dark ring-1 ring-brand-red-dark"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                       aria-label={`Ver imagem ${index + 1}`}
@@ -569,7 +567,7 @@ export default function ProductDetail({
                       onClick={() => setActiveImage(index)}
                       className={`h-2 rounded-full transition-all ${
                         index === activeImage
-                          ? "w-5 bg-[#A01717]"
+                          ? "w-5 bg-brand-red-dark"
                           : "w-2 bg-gray-300"
                       }`}
                       aria-label={`Ver imagem ${index + 1}`}
@@ -588,7 +586,7 @@ export default function ProductDetail({
                   <button
                     type="button"
                     onClick={() => setEditModalOpen(true)}
-                    className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-[#A01717]/50 hover:text-[#A01717]"
+                    className="ui-action flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-700 transition hover:border-brand-red-dark/50 hover:text-brand-red-dark"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Editar
@@ -597,7 +595,7 @@ export default function ProductDetail({
                     type="button"
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                    className="ui-action flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-red-600 transition hover:bg-red-50 disabled:opacity-60"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     {deleting ? "Apagando..." : "Apagar"}
@@ -605,7 +603,7 @@ export default function ProductDetail({
                 </div>
               )}
 
-              <h1 className="text-xl font-bold leading-tight text-gray-900">
+              <h1 className="text-2xl font-bold leading-tight tracking-tight text-gray-900 md:text-3xl">
                 {product.name}
               </h1>
             </div>
@@ -615,7 +613,7 @@ export default function ProductDetail({
                 Marca:{" "}
                 <Link
                   href={`/marca/${slugify(product.brand)}`}
-                  className="font-normal text-gray-700 transition-colors hover:text-[#A01717] hover:underline"
+                  className="font-medium text-gray-700 transition-colors hover:text-brand-red-dark hover:underline"
                 >
                   {product.brand}
                 </Link>
@@ -624,7 +622,7 @@ export default function ProductDetail({
 
             {product.description && (
               <div className="mt-6">
-                <p className="mt-2 line-clamp-4 whitespace-pre-line text-sm leading-relaxed text-gray-600">
+                <p className="mt-2 line-clamp-4 whitespace-pre-line text-sm leading-relaxed text-gray-600 md:text-base">
                   {product.description}
                 </p>
                 {product.description.length > 180 && (
@@ -636,7 +634,7 @@ export default function ProductDetail({
                         block: "start",
                       })
                     }
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#A01717] transition-colors hover:text-[#C10000] hover:underline"
+                    className="ui-action mt-2 inline-flex items-center gap-1 text-brand-red-dark transition-colors hover:text-brand-red hover:underline"
                   >
                     Ver mais
                     <ChevronDown className="h-4 w-4" />
@@ -647,14 +645,14 @@ export default function ProductDetail({
 
             {(product.options ?? []).length > 0 && (
               <div className="mt-6">
-                <h2 className="text-sm font-bold text-gray-900">
+                <h2 className="text-base font-bold text-gray-900">
                   Opções disponíveis
                 </h2>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(product.options ?? []).map((option) => (
                     <span
                       key={option.id ?? option.nome}
-                      className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700"
+                      className="text-sm rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-medium text-gray-700 md:text-base"
                     >
                       {option.nome}
                       {option.preco
@@ -677,13 +675,13 @@ export default function ProductDetail({
                 )}
 
                 {promoBadge && (
-                  <span className="mb-2 inline-flex rounded-full bg-red-500 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                  <span className="mb-2 inline-flex rounded-full bg-brand-red px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
                     {promoBadge}
                   </span>
                 )}
               </div>
 
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
                 {currencyFormatter.format(displayPrice)}
               </p>
 
@@ -692,7 +690,7 @@ export default function ProductDetail({
               )}
 
               {requiresQuantity && (
-                <p className="mt-1 text-sm font-semibold text-red-600">
+                <p className="mt-1 text-sm font-semibold text-brand-red-dark">
                   Promoção válida a partir de {minQuantity} unidades.
                 </p>
               )}
@@ -714,23 +712,23 @@ export default function ProductDetail({
                     type="button"
                     onClick={() => addToCart(product, 1)}
                     disabled={!inStock}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#A01717] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#C10000] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 cursor-pointer"
+                    className="ui-action flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-red-dark px-5 py-3 text-white transition hover:bg-brand-red disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
                   >
                     Adicionar ao Carrinho
                   </button>
                 ) : (
-                  <div className="flex w-full items-center rounded-full border border-[#A01717]/25 bg-white p-1">
+                  <div className="flex w-full items-center rounded-full border border-brand-red-dark/25 bg-white p-1">
                     <button
                       type="button"
                       onClick={decreaseQuantity}
                       aria-label="Diminuir quantidade"
-                      className="flex flex-1 items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100"
+                      className="flex flex-1 items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100"
                     >
                       <Minus size={24} />
                     </button>
                     <span
                       aria-live="polite"
-                      className="min-w-5 flex-1 border-l border-r border-gray-200 text-center text-sm font-medium text-[#363148]"
+                      className="min-w-5 flex-1 border-l border-r border-gray-200 text-center text-base font-semibold text-gray-800"
                     >
                       {quantity}
                     </span>
@@ -739,7 +737,7 @@ export default function ProductDetail({
                       onClick={increaseQuantity}
                       disabled={quantity >= product.stock}
                       aria-label="Aumentar quantidade"
-                      className="flex flex-1 items-center justify-center rounded-full p-1 text-[#A01717] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
+                      className="flex flex-1 items-center justify-center rounded-full p-1 text-brand-red-dark transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300"
                     >
                       <Plus size={24} />
                     </button>
@@ -756,8 +754,8 @@ export default function ProductDetail({
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-2">
-                          <TicketPercent className="h-4 w-4 shrink-0 text-[#A01717]" />
-                          <span className="truncate text-sm font-bold text-[#A01717]">
+                          <TicketPercent className="h-4 w-4 shrink-0 text-brand-red-dark" />
+                          <span className="truncate text-sm font-bold text-brand-red-dark">
                             {coupon.free_shipping
                               ? "Frete grátis"
                               : coupon.discount_type === "percentage"
@@ -768,7 +766,7 @@ export default function ProductDetail({
                         <button
                           type="button"
                           onClick={() => copyCouponCode(coupon)}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-[#A01717]/40 hover:text-[#A01717]"
+                          className="ui-action inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1.5 text-gray-700 transition hover:border-brand-red-dark/40 hover:text-brand-red-dark"
                           aria-label={`Copiar cupom ${coupon.code}`}
                         >
                           {copiedCouponId === coupon.id ? (
@@ -832,7 +830,7 @@ export default function ProductDetail({
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#A01717]/50 hover:text-[#A01717] cursor-pointer"
+                  className="ui-action flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-gray-700 transition hover:border-brand-red-dark/50 hover:text-brand-red-dark"
                 >
                   <Share2 size={20} /> Compartilhar
                 </button>
@@ -840,7 +838,7 @@ export default function ProductDetail({
                   type="button"
                   onClick={handleListToggle}
                   disabled={listBusy}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#A01717]/50 hover:text-[#A01717] disabled:opacity-60 cursor-pointer"
+                  className="ui-action flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-gray-700 transition hover:border-brand-red-dark/50 hover:text-brand-red-dark disabled:opacity-60"
                 >
                   {isInList ? <Check size={20} /> : <ListPlus size={20} />}
                   {listBusy
@@ -909,7 +907,7 @@ export default function ProductDetail({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setShareModalOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="ui-action flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-gray-50"
                 >
                   <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
                   Compartilhar pelo WhatsApp
@@ -917,7 +915,7 @@ export default function ProductDetail({
                 <a
                   href={`mailto:?subject=${encodeURIComponent(`Olha este produto: ${product.name}`)}&body=${encodeURIComponent(`Oi! Encontrei este produto para você: ${typeof window !== "undefined" ? window.location.href : ""}`)}`}
                   onClick={() => setShareModalOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="ui-action flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-gray-50"
                 >
                   <svg
                     aria-hidden="true"
@@ -934,7 +932,7 @@ export default function ProductDetail({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setShareModalOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="ui-action flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-gray-50"
                 >
                   <svg
                     aria-hidden="true"
@@ -951,7 +949,7 @@ export default function ProductDetail({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setShareModalOpen(false)}
-                  className="flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="ui-action flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-gray-50"
                 >
                   <svg
                     aria-hidden="true"
@@ -966,7 +964,7 @@ export default function ProductDetail({
                 <button
                   type="button"
                   onClick={copyShareLink}
-                  className="flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="ui-action flex w-full items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-gray-50"
                 >
                   <Copy className="h-5 w-5 text-gray-500" />
                   Copiar link
@@ -1050,7 +1048,7 @@ export default function ProductDetail({
                 <h2 className="text-base font-bold text-gray-900">
                   Descrição completa
                 </h2>
-                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-gray-600">
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-gray-600 md:text-base">
                   {product.description}
                 </p>
               </div>
@@ -1070,7 +1068,7 @@ export default function ProductDetail({
                       <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">
                         {SPECIFICATION_LABELS[key] ?? key}
                       </dt>
-                      <dd className="mt-0.5 text-sm text-gray-700">
+                      <dd className="mt-0.5 text-sm text-gray-700 md:text-base">
                         {String(value)}
                       </dd>
                     </div>

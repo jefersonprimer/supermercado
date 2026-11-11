@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Heart, Package, Trash2 } from "lucide-react";
+import { Heart, Package, Trash2 } from "lucide-react";
 
 type ListItem = {
   id: string;
@@ -66,15 +66,11 @@ export default function ListPage() {
   return (
     <main className="flex-1 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#279236]"
-        >
-          <ArrowLeft className="h-4 w-4" /> Voltar à loja
-        </Link>
         <div className="mt-5">
-          <h1 className="text-2xl font-bold text-gray-900">Minha lista</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+            Minha lista
+          </h1>
+          <p className="mt-1 text-sm text-gray-500 md:text-base">
             Produtos que você salvou para consultar depois.
           </p>
         </div>
@@ -106,7 +102,7 @@ export default function ListPage() {
             </p>
             <Link
               href="/"
-              className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+              className="ui-action mt-4 inline-block rounded-lg bg-brand-red-dark px-4 py-2 text-white transition hover:bg-brand-red"
             >
               Explorar produtos
             </Link>
@@ -135,11 +131,11 @@ export default function ListPage() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/produto/${item.slug}`}
-                    className="line-clamp-2 text-sm font-semibold text-gray-900"
+                    className="line-clamp-2 text-sm font-semibold text-gray-900 transition-colors hover:text-brand-red-dark md:text-base"
                   >
                     {item.name}
                   </Link>
-                  <p className="mt-2 font-bold text-gray-900">
+                  <p className="mt-2 text-lg font-bold text-gray-900 md:text-xl">
                     {money.format(Number(item.price))}
                   </p>
                   <p
@@ -153,7 +149,7 @@ export default function ListPage() {
                   onClick={() => void removeItem(item.id)}
                   disabled={removing === item.id}
                   aria-label={`Remover ${item.name} da lista`}
-                  className="shrink-0 rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                  className="shrink-0 rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-brand-red-dark disabled:opacity-50"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
